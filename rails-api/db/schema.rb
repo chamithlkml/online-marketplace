@@ -10,9 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_28_111929) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_28_214836) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "shops", force: :cascade do |t|
+    t.bigint "vendor_id", null: false
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.integer "status", default: 0, null: false
+    t.decimal "average_rating", precision: 3, scale: 2, default: "0.0", null: false
+    t.bigint "reviews_count", default: 0, null: false
+    t.datetime "deleted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["vendor_id"], name: "index_shops_on_vendor_id"
+  end
 
   create_table "vendors", force: :cascade do |t|
     t.string "email", default: "", null: false
@@ -31,4 +44,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_28_111929) do
     t.index ["jti"], name: "index_vendors_on_jti", unique: true
     t.index ["reset_password_token"], name: "index_vendors_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "shops", "vendors"
 end

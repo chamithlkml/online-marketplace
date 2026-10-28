@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+echo "Waiting for database to be ready..."
+until pg_isready -h db -p 5432 -q; do
+  sleep 1
+done
+echo "Database is ready."
+
+cd /app && bundle exec rails db:migrate
+rm -f /app/tmp/pids/server.pid
+tail -f /dev/null

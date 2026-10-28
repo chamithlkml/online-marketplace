@@ -1,0 +1,60 @@
+services:
+  web:
+    build: rails-api
+    container_name: rails_api
+    ports:
+      - 3000:3000
+    networks:
+      - practice-project-network
+    depends_on:
+      - db
+    volumes:
+      - ./rails-api:/rails
+    environment:
+      - DATABASE_USERNAME=practice_user
+      - DATABASE_PASSWORD=secretpassword
+      - DATABASE_NAME=practicedb_dev
+      - DATABASE_HOST=db
+      - DATABASE_PORT=5432
+      - TEST_DATABASE_USERNAME=test_user
+      - TEST_DATABASE_PASSWORD=secretpassword
+      - TEST_DATABASE_NAME=practicedb_test
+      - TEST_DATABASE_HOST=test_db
+      - TEST_DATABASE_PORT=5432
+      - BINDING=0.0.0.0
+
+  db:
+    image: postgres:15-alpine
+    container_name: db
+    restart: always
+    networks:
+      - practice-project-network
+    environment:
+      - POSTGRES_USER=practice_user
+      - POSTGRES_PASSWORD=secretpassword
+      - POSTGRES_DB=practicedb_dev
+    volumes:
+      - library-data:/var/lib/postgresql/data
+
+  test_db:
+    image: postgres:15-alpine
+    container_name: test_db
+    restart: always
+    networks:
+      - practice-project-network
+    environment:
+      - POSTGRES_USER=test_user
+      - POSTGRES_PASSWORD=secretpassword
+      - POSTGRES_DB=practicedb_test
+    volumes:
+      - test-data:/var/lib/postgresql/data
+
+volumes:
+  library-data:
+    driver: local
+  test-data:
+    driver: local
+
+networks:
+  practice-project-network:
+    driver: bridge

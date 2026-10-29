@@ -7,14 +7,7 @@ class Vendors::SessionsController < Devise::SessionsController
   private
 
   def respond_with(resource, _opt = {})
-    render json: {
-      status: {
-        code: 200, message: "Logged in successfully.",
-        data: {
-          vendor: VendorSerializer.new(resource).serializable_hash[:data][:attributes]
-        }
-      }
-    }, status: :ok
+    render json: VendorResource.new(resource).serialize, status: :ok
   end
 
   def respond_to_on_destroy(non_navigational_status: :no_content)

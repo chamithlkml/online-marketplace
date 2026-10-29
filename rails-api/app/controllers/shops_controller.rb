@@ -3,8 +3,13 @@ class ShopsController < ApplicationController
   before_action :authenticate_vendor!
 
   def create
-    render json: {
-      message: "Thank you"
-    }
+    shop = current_vendor.shops.create!(shop_params)
+    render json: ShopResource.new(shop).serialize, status: 201
+  end
+
+  private
+
+  def shop_params
+    params.expect(shop: [ :name ])
   end
 end

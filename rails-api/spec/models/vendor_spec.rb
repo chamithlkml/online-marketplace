@@ -107,6 +107,8 @@ RSpec.describe Vendor, type: :model do
       test_vendor.shops.create!(name: 'Shop Two')
       expect { test_vendor.destroy }.to change { Shop.where(vendor_id: test_vendor.id).count }.to(0)
     end
+
+    it { is_expected.to have_many(:shops).dependent(:destroy) }
   end
 
   describe 'recoverable' do

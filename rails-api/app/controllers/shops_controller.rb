@@ -3,8 +3,10 @@ class ShopsController < ApplicationController
   before_action :authenticate_vendor!
 
   def create
-    shop = current_vendor.shops.create!(shop_params)
-    render json: ShopResource.new(shop).serialize, status: 201
+    @shop = current_vendor.shops.build(shop_params)
+    authorize @shop
+    @shop.save!
+    render json: ShopResource.new(@shop).serialize, status: 201
   end
 
   private

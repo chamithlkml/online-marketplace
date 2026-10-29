@@ -43,11 +43,9 @@ class Vendors::RegistrationsController < Devise::RegistrationsController
 
   def respond_with(resource, _opts = {})
     if resource.persisted?
-      @token = request.env["warden-jwt_auth.token"]
 
       render json: {
         status: { code: 200, message: "Signed up successfully.",
-                  token: @token,
                   data: VendorSerializer.new(resource).serializable_hash[:data][:attributes] }
       }
     else

@@ -1,7 +1,7 @@
 require "rails_helper"
 
 RSpec.describe "POST /api/v1/vendors", type: :request do
-  password = Faker::Internet.password(min_length: 8)
+  let(:password) { Faker::Internet.password(min_length: 8) }
   let(:valid_params) do
     {
       vendor: {
@@ -14,8 +14,7 @@ RSpec.describe "POST /api/v1/vendors", type: :request do
     }
   end
   def build_params(overrides = {})
-    merged_vendor = valid_params[:vendor].merge(overrides)
-    { vendor: merged_vendor }
+    valid_params.deep_merge(overrides)
   end
 
   it "creates a vendor" do
@@ -24,7 +23,7 @@ RSpec.describe "POST /api/v1/vendors", type: :request do
     expect(response.parsed_body[:id]).to be_present
   end
 
-  it "creates a vendor" do
+  it "persists the vendor" do
     expect {
       post "/api/v1/vendors", params: valid_params, as: :json
     }.to change(Vendor, :count).by(1)
@@ -33,14 +32,14 @@ RSpec.describe "POST /api/v1/vendors", type: :request do
   it "Returns an error message when required param is missing" do
     required_params = [ :first_name, :last_name, :email, :password ]
     required_params.each do |req_param|
-      post "/api/v1/vendors", params: build_params(req_param => nil), as: :json
+      post "/api/v1/vendors", params: build_params({ vendor: { req_param => nil } }), as: :json
       expect(response).to have_http_status(:unprocessable_entity)
       expect(response.parsed_body[:errors]).to be_present
     end
   end
 
   it "returns an error message when password confirmation does not match" do
-    post "/api/v1/vendors", params: build_params(password_confirmation: 'somethingelse'), as: :json
+    post "/api/v1/vendors", params: build_params({ vendor: { password_confirmation: 'somethingelse' } }), as: :json
     expect(response).to have_http_status(:unprocessable_entity)
     expect(response.parsed_body[:errors]).to include("Password confirmation doesn't match")
   end

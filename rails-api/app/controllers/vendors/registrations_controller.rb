@@ -47,7 +47,7 @@ class Vendors::RegistrationsController < Devise::RegistrationsController
       render json: VendorResource.new(resource).serialize, status: :created
     else
       render json: {
-        status: { message: "User couldn't be created successfully. #{resource.errors.full_messages.to_sentence}" }
+        errors: "User couldn't be created successfully. #{resource.errors.full_messages.to_sentence}"
       }, status: :unprocessable_entity
     end
   end

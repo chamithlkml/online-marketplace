@@ -3,9 +3,15 @@ require 'rails_helper'
 RSpec.describe Vendor, type: :model do
   include ActiveSupport::Testing::TimeHelpers
 
+  password = Faker::Internet.password(min_length: 8)
   let(:test_vendor) { create(:vendor) }
   let(:valid_attributes) do
-    { first_name: 'John', last_name: 'Doe', email: 'john.doe@example.com', password: 'secret123' }
+    {
+      first_name: Faker::Name.first_name,
+      last_name: Faker::Name.last_name,
+      email: Faker::Internet.email,
+      password: password
+    }
   end
 
   def build_vendor(overrides = {})
@@ -82,11 +88,13 @@ RSpec.describe Vendor, type: :model do
       vendor = build_vendor
       vendor.save!
       expect(vendor.encrypted_password).to be_present
-      expect(vendor.encrypted_password).not_to eq('secret123')
+      expect(vendor.encrypted_password).not_to eq(password)
     end
 
     it 'authenticates with the correct password' do
-      expect(test_vendor.valid_password?('1a2s3d4f')).to be true
+      vendor = build_vendor
+      vendor.save!
+      expect(vendor.valid_password?(password)).to be true
     end
 
     it 'rejects an incorrect password' do

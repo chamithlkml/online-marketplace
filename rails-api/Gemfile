@@ -48,7 +48,7 @@ gem "alba", "~> 4.0"
 
 gem "pundit", "~> 2.5"
 
-gem "faker", "~> 3.8"
+gem "ransack", "~> 6.0"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -68,4 +68,8 @@ group :development, :test do
   gem "factory_bot_rails", "~> 6.5"
 
   gem "shoulda-matchers", "~> 8.0"
+
+  gem "faker", "~> 3.8"
 end
+
+gem "pagy", "~> 43.8"

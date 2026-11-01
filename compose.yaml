@@ -1,11 +1,11 @@
 services:
   web:
     build: rails-api
-    container_name: rails_api
+    container_name: rails-api
     ports:
       - 3000:3000
     networks:
-      - practice-project-network
+      - online-marketplace-network
     depends_on:
       - db
     volumes:
@@ -28,7 +28,7 @@ services:
     container_name: db
     restart: always
     networks:
-      - practice-project-network
+      - online-marketplace-network
     environment:
       - POSTGRES_USER=practice_user
       - POSTGRES_PASSWORD=secretpassword
@@ -41,13 +41,26 @@ services:
     container_name: test_db
     restart: always
     networks:
-      - practice-project-network
+      - online-marketplace-network
     environment:
       - POSTGRES_USER=test_user
       - POSTGRES_PASSWORD=secretpassword
       - POSTGRES_DB=practicedb_test
     volumes:
       - test-data:/var/lib/postgresql/data
+  
+  nuxt:
+    build: nuxt
+    container_name: nuxt
+    volumes:
+      - ./nuxt:/app
+      - /app/node_modules
+    ports:
+      - 8000:3000
+    depends_on:
+      - web
+    networks:
+      - online-marketplace-network
 
 volumes:
   library-data:
@@ -56,5 +69,5 @@ volumes:
     driver: local
 
 networks:
-  practice-project-network:
+  online-marketplace-network:
     driver: bridge

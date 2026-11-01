@@ -1,10 +1,10 @@
 require "rails_helper"
 
 RSpec.describe "POST /api/v1/shops", type: :request do
-  login_vendor
-
   let(:vendor) { create(:vendor) }
-  let(:shop) { create(:shop) }
+  before do
+    sign_in vendor
+  end
   let(:valid_params) do
     {
       shop: {
@@ -23,15 +23,23 @@ RSpec.describe "POST /api/v1/shops", type: :request do
 
   it "returns an error message when name is absent" do
     post "/api/v1/shops", params: build_params({ shop: { name: nil } }), as: :json
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response).to have_http_status(422)
     expect(response.parsed_body[:errors]).to be_present
     expect(response.parsed_body[:errors]).to include("Name can't be blank")
   end
 
   it "returns Name has already been taken for duplicate name requests" do
+    shop = create(:shop, vendor: vendor)
     post "/api/v1/shops", params: build_params({ shop: { name: shop.name } }), as: :json
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response).to have_http_status(422)
     expect(response.parsed_body[:errors]).to be_present
     expect(response.parsed_body[:errors]).to include("Name has already been taken")
+  end
+
+  it "lists the vendor's shop" do
+    shop = create(:shop, vendor: vendor)
+    get "/api/v1/shops", as: :json
+    expect(response).to have_http_status(200)
+    expect(response.parsed_body[:data]).to include(a_hash_including("id" => shop.id))
   end
 end

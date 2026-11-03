@@ -56,11 +56,14 @@ services:
       - ./nuxt:/app
       - /app/node_modules
     ports:
-      - 8000:3000
+      - 8000:8000
     depends_on:
       - web
     networks:
       - online-marketplace-network
+    environment:
+      - NUXT_PUBLIC_INTERNAL_BASE_URL=http://web:3000/api/v1
+      - NUXT_PUBLIC_BASE_URL=http://localhost:3000/api/v1
 
 volumes:
   library-data:

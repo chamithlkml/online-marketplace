@@ -1,7 +1,4 @@
 class ShopsController < ApplicationController
-  respond_to :json
-  before_action :authenticate_vendor!
-
   def create
     @shop = current_vendor.shops.build(shop_params)
     authorize @shop

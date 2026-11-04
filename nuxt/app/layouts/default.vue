@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppHeader from '~/components/common/AppHeader.vue';
+import FlashMessage from '~/components/common/FlashMessage.vue';
 </script>
 
 <template>
@@ -9,6 +10,7 @@ import AppHeader from '~/components/common/AppHeader.vue';
       <AppHeader />
       <v-main>
         <v-container>
+          <FlashMessage />
           <slot />
         </v-container>
       </v-main>

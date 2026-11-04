@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useField, useForm } from 'vee-validate';
-import { createVendor } from '~/composables/useAuthentication';
 
 const { handleSubmit, values } = useForm({
   validationSchema: {
@@ -37,19 +36,13 @@ const email = useField('email');
 const password = useField('password');
 const passwordConfirmation = useField('passwordConfirmation');
 const formDisabled = ref(false);
-
-const submit = handleSubmit(async(values) => {
-  formDisabled.value = true;
-  const { data, error }
-});
-
 </script>
 <template>
 <div class="d-flex justify-center mt-6" width="100%">
     <div class="d-flex flex-column ga-6">
       <div class="text-headline-medium">Create your Vendor account</div>
       <div class="d-flex flex-column ga-3">
-        <v-form :disabled="formDisabled" @submit.prevent="submit">
+        <v-form :disabled="formDisabled" @submit.prevent>
           <v-text-field v-model="firstName.value.value" :error-messages="firstName.errorMessage.value" label="First Name" />
           <v-text-field v-model="lastName.value.value" :error-messages="lastName.errorMessage.value" label="Last Name" />
           <v-text-field v-model="email.value.value" :error-messages="email.errorMessage.value" label="Email" />
@@ -58,6 +51,7 @@ const submit = handleSubmit(async(values) => {
           <v-btn type="submit" :loading="formDisabled">Submit</v-btn>
         </v-form>
       </div>
+      <div><pre>values: {{ values }}</pre></div>
     </div>
 </div>
 </template>

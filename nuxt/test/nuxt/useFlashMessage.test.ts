@@ -1,36 +1,30 @@
-import { describe, test, expect } from 'vitest';
+import FlashMessage from '~/components/common/FlashMessage.vue';
+import { describe, test, expect, beforeEach, afterEach, vi, beforeAll } from 'vitest';
 import { FlashMessageTypes, useFlashMessage } from '~/composables/useFlashMessage';
-import { mockNuxtImport } from '@nuxt/test-utils/runtime'
-
-mockNuxtImport('useState', () => {
-  return () => {
-    return { value: 'mocked storage' }
-  }
-});
+import { mountSuspended } from '@nuxt/test-utils/runtime'
 
 describe('useFlashMessage', () => {
-  const { flashMessage, flashType, flashVisible, showFlashMessage, clearFlashMessage } = useFlashMessage();
+  let flash: ReturnType<typeof useFlashMessage>;
+  let component: ReturnType<typeof mountSuspended>;
 
-  test('showFlashMessage', () => {
+  beforeAll(async () => {
+    component = await mountSuspended(FlashMessage);
+    flash = useFlashMessage();
+  });
+
+  test('showFlashMessage', async() => {
+    const { flashMessage, flashType, flashVisible, showFlashMessage, clearFlashMessage } = flash;
     showFlashMessage('Test message', FlashMessageTypes.INFO);
     expect(flashMessage.value).toBe('Test message');
     expect(flashType.value).toBe(FlashMessageTypes.INFO);
     expect(flashVisible.value).toBeTruthy();
+    await nextTick();
+    expect(component.text()).toMatchInlineSnapshot('"Test message"');
     clearFlashMessage();
+    await nextTick();
     expect(flashMessage.value).toBeUndefined();
-    expect(flashVisible.value).toBeFalsy();
     expect(flashType.value).toBeUndefined();
+    expect(flashVisible.value).toBeFalsy();
+    expect(component.text()).toMatchInlineSnapshot('""');
   });
-
-  test('showFlashMessage with timeout', () => {
-    showFlashMessage('Test message timeout', FlashMessageTypes.ERROR, 5);
-    expect(flashMessage.value).toBe('Test message timeout');
-    expect(flashType.value).toBe(FlashMessageTypes.ERROR);
-    expect(flashVisible.value).toBeTruthy();
-    setTimeout(() => {
-    expect(flashMessage.value).toBeUndefined();
-    expect(flashVisible.value).toBeFalsy();
-    expect(flashType.value).toBeUndefined();
-    }, 5010);
-  })
 });

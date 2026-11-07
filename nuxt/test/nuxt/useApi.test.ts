@@ -1,9 +1,9 @@
+import type { ApiResponse } from "~/types/apiResponse";
 import { useApi } from "~/composables/useApi";
 import useBaseUrl from "~/composables/useBaseUrl";
-import { describe, test, expect, afterEach } from 'vitest';
+import { describe, test, expect } from 'vitest';
 import { registerEndpoint } from '@nuxt/test-utils/runtime';
 import { readBody, setResponseStatus } from 'h3';
-import type { FetchError } from 'ofetch'
 
 describe('useApi', async() => {
   test('callApi returning successful response', async() => {
@@ -20,10 +20,14 @@ describe('useApi', async() => {
     });
 
     const body = { param: 'test' };
-    const { data, error } = await callApi('/test', "POST", {}, body);
+    type TestBody = {
+      param: string;
+    };
+    type TestBodyResponse = ApiResponse<TestBody>;
+    const { data, error }: TestBodyResponse = await callApi<TestBody>('/test', 'POST', {}, body);
     expect(receivedBody).toEqual(body);
     expect(data).toEqual({ test: 'test-field' });
-    expect(error).toBeNull();
+    expect(error).toBeUndefined();
   });
 
   test('callApi returns error response', async() => {
@@ -40,10 +44,14 @@ describe('useApi', async() => {
       once: true,
     });
 
+    type TestBody = {
+      param: string;
+    };
+    type TestBodyResponse = ApiResponse<TestBody>;
     const body = { param: 'test' };
-    const { data, error } = await callApi('/error', "POST", {}, body);
+    const { data, error }: TestBodyResponse = await callApi<TestBody>('/error', 'POST', {}, body);
     expect(receivedBody).toEqual(body);
-    expect(data).toBeNull();
+    expect(data).toBeUndefined();
     expect(error?.status).toBe(422);
     expect(error?.data).toEqual({ errors: 'Test error message' });
   });

@@ -7,7 +7,7 @@ import { readBody, setResponseStatus } from 'h3';
 
 describe('useApi', async() => {
   test('callApi returning successful response', async() => {
-    const { callApi } = useApi();
+    const { callApi } = useApi('vendor');
     const { baseUrl } = useBaseUrl();
     let receivedBody: undefined | object = undefined;
     registerEndpoint(`${baseUrl.value}/test`, {
@@ -31,7 +31,7 @@ describe('useApi', async() => {
   });
 
   test('callApi returns error response', async() => {
-    const { callApi } = useApi();
+    const { callApi } = useApi('vendor');
     const { baseUrl } = useBaseUrl();
     let receivedBody: undefined | object = undefined;
     registerEndpoint(`${baseUrl.value}/error`, {

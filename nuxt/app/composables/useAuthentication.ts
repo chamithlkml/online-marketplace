@@ -1,10 +1,9 @@
-import type { Vendor } from "~/types/apiResponse";
 import { useApi } from "~/composables/useApi";
 
-export const useAuthentication = () => {
-  const { callApi } = useApi();
+export const useAuthentication = <T>(role: string, apiPathPrefix: string) => {
+  const { callApi } = useApi(role);
 
-  const createVendor = async(firstName: string, lastName: string, email: string, password: string) => {
+  const createUser = async(firstName: string, lastName: string, email: string, password: string) => {
     const requestBody = {
       vendor: {
         first_name: firstName,
@@ -13,10 +12,10 @@ export const useAuthentication = () => {
         password: password
       }
     };
-    return await callApi<Vendor>('/vendors', 'POST', {}, requestBody);
+    return await callApi<T>(`/${apiPathPrefix}`, 'POST', {}, requestBody);
   }
 
   return {
-    createVendor
+    createUser
   }
 };

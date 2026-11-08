@@ -6,7 +6,7 @@ export const useApi = (role: string) => {
   const { baseUrl } = useBaseUrl();
   const authToken = useCookie<string | null>(`${role}_auth_token`, { sameSite: 'lax', maxAge: 60 * 60 * 24 });
 
-  const callApi = async<T>(path: string, method: RequestMethod, extraHeaders: { [key: string]: string } = {}, payload: unknown = {}, releaseToken: boolean = false): Promise<ApiResponse<T>> => {
+  const callApi = async<UserType>(path: string, method: RequestMethod, extraHeaders: { [key: string]: string } = {}, payload: unknown = {}, releaseToken: boolean = false): Promise<ApiResponse<UserType>> => {
     try {
       const response = await $fetch.raw(`${baseUrl.value}${path}`, {
         method,
@@ -25,7 +25,7 @@ export const useApi = (role: string) => {
         if(newToken) authToken.value = newToken;
       }
 
-      return { data: response._data as T };
+      return { data: response._data as UserType };
     } catch (err) {
       const fetchError = err as FetchError<ErrorResponse>;
       return {

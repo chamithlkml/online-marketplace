@@ -47,13 +47,14 @@ const lastName = useField('lastName');
 const email = useField('email');
 const password = useField('password');
 const passwordConfirmation = useField('passwordConfirmation');
-const formDisabled = ref(false);
+const formDisabled = defineModel<boolean>('formDisabled', { required: true });
 
 const emit = defineEmits<{
   (e: 'submit', values: SignUpParams ): void
 }>()
 
 const submit = handleSubmit(async(values) => {
+  formDisabled.value = true;
   emit('submit', values as SignUpParams);
 })
 </script>

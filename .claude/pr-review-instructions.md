@@ -83,3 +83,9 @@ Skip pure style nits that linters already cover.
   (`{ vendor: { first_name, ... } }`), response shape, error shape, status codes.
 - No secrets, credentials or `.env` values committed; new env vars are added to `compose.yaml`.
 - Config changes that need a restart (initializers, `nuxt.config.ts`, `compose.yaml`) are called out.
+
+**Potential Improvements**
+
+- Check whether the edited code follows senior full-stack developer best practices. Flag any poor coding styles, patterns
+- Check whether the edited code has taken the path of a poor implementation leaving the app on a security vulnerability and flag them
+- Check whether the edited code is engaged in an architectural poor design. Flag if there is any flaws.

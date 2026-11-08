@@ -5,7 +5,7 @@ export type Vendor = {
   email: string;
 };
 
-export type AuthrorizationErrorResponse = {
+export type AuthorizationErrorResponse = {
   error: string;
 };
 

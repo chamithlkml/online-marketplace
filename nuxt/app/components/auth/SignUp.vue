@@ -31,7 +31,7 @@ const { handleSubmit, values } = useForm({
       return 'Must be a valid email address'
     },
     password(value: string) {
-      if (value && value.length > 0) return true;
+      if (value && value.length >= 6) return true;
 
       return 'Password is required';
     },

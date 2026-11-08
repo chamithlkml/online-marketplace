@@ -1,5 +1,5 @@
 class VendorPolicy < ApplicationPolicy
   def me?
-    record.class == Vendor
+    record == user
   end
 end

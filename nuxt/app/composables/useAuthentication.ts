@@ -6,7 +6,7 @@ export const useAuthentication = <UserType>(role: string, apiPathPrefix: string)
 
   const createUser = async(firstName: string, lastName: string, email: string, password: string): Promise<ApiResponse<UserType>> => {
     const requestBody = {
-      vendor: {
+      [role]: {
         first_name: firstName,
         last_name: lastName,
         email: email,

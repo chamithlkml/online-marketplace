@@ -16,6 +16,7 @@ export const useApi = (role: string) => {
           ...extraHeaders
         },
         ...(["GET", "HEAD"].includes(method) ? {} : { body: payload as Record<string, unknown> }),
+        credentials: 'include',
       });
 
       if (releaseToken) {

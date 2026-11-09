@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 class Vendors::RegistrationsController < Devise::RegistrationsController
-  respond_to :json
   before_action :configure_sign_up_params, only: [ :create ]
   # before_action :configure_account_update_params, only: [:update]
 
@@ -41,8 +40,22 @@ class Vendors::RegistrationsController < Devise::RegistrationsController
 
   protected
 
+  def sign_up(resource_name, resource)
+    sign_in(resource_name, resource, store: false)
+  end
+
   def respond_with(resource, _opts = {})
     if resource.persisted?
+      cookies.delete :auth_token
+      token = request.env["warden-jwt_auth.token"]
+
+      cookies.encrypted[:auth_token] = {
+        value: token,
+        expires: 1.day.from_now,
+        httponly: true,
+        secure: Rails.env.production?,
+        same_site: :strict
+      }
 
       render json: VendorResource.new(resource).serialize, status: :created
     else

@@ -1,7 +1,20 @@
+<script setup lang="ts">
+import AppHeader from '~/components/common/AppHeader.vue';
+import FlashMessage from '~/components/common/FlashMessage.vue';
+</script>
+
 <template>
-  <div>
-    <div><h1>Header</h1></div>
-    <slot />
-    <div><h2>Footer</h2></div>
-  </div>
+<div>
+  <v-responsive>
+    <v-app>
+      <AppHeader />
+      <v-main>
+        <v-container>
+          <FlashMessage />
+          <slot />
+        </v-container>
+      </v-main>
+    </v-app>
+  </v-responsive>
+</div>
 </template>

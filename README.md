@@ -181,3 +181,7 @@ explain(:analyze) use කරලා indexes වල බලපෑම බලන්�
 - [ ] Specs - Validations, Associations, Scope, Enum
 - [ ] GIN index for jsonb fields (Fast query on jsonb).
 - [ ] counter_cache for counters (Reduce N+1 query patterns).
+
+## Important
+
+- Devise :confirmable is not enabled since it's a demo application which doesn't need email confirmation to sign up.

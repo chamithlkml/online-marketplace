@@ -2,7 +2,7 @@ import { useApi } from "~/composables/useApi";
 import type { ApiResponse } from '~/types/apiResponse';
 
 export const useAuthentication = <UserType>(role: string, apiPathPrefix: string) => {
-  const { callApi } = useApi(role);
+  const { callApi } = useApi();
 
   const createUser = async(firstName: string, lastName: string, email: string, password: string): Promise<ApiResponse<UserType>> => {
     const requestBody = {

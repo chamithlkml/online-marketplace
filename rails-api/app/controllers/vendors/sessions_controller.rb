@@ -7,7 +7,7 @@ class Vendors::SessionsController < Devise::SessionsController
 
   def respond_with(resource, _opt = {})
     cookies.delete :auth_token
-    token, _payload = Warden::JWTAuth::UserEncoder.new.call(resource, :user, nil)
+    token = request.env["warden-jwt_auth.token"]
 
     cookies.encrypted[:auth_token] = {
       value: token,
@@ -56,4 +56,10 @@ class Vendors::SessionsController < Devise::SessionsController
   # def configure_sign_in_params
   #   devise_parameter_sanitizer.permit(:sign_in, keys: [ :first_name, :last_name ])
   # end
+  
+  private
+
+  def all_signed_out?
+    Devise.mappings.keys.none? { |scope| warden.authenticate(scope: scope) }
+  end
 end

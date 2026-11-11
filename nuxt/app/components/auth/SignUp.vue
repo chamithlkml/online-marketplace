@@ -1,12 +1,12 @@
 <template>
-  <v-form class="v-container" :disabled="formDisabled" @submit.prevent="submit">
-    <v-text-field v-model="firstName.value.value" :error-messages="firstName.errorMessage.value" label="First Name" />
-    <v-text-field v-model="lastName.value.value" :error-messages="lastName.errorMessage.value" label="Last Name" />
-    <v-text-field v-model="email.value.value" :error-messages="email.errorMessage.value" type="email" label="Email" />
-    <v-text-field v-model="password.value.value" :error-messages="password.errorMessage.value" type="password" label="Password" />
-    <v-text-field v-model="passwordConfirmation.value.value" :error-messages="passwordConfirmation.errorMessage.value" type="password" label="Password Confirmation" />     
-    <v-btn type="submit" :loading="formDisabled">Submit</v-btn>
-  </v-form>
+<v-form class="v-container" :disabled="formDisabled" @submit.prevent="submit">
+  <v-text-field v-model="firstName.value.value" :error-messages="firstName.errorMessage.value" label="First Name" />
+  <v-text-field v-model="lastName.value.value" :error-messages="lastName.errorMessage.value" label="Last Name" />
+  <v-text-field v-model="email.value.value" :error-messages="email.errorMessage.value" type="email" label="Email" />
+  <v-text-field v-model="password.value.value" :error-messages="password.errorMessage.value" type="password" label="Password" />
+  <v-text-field v-model="passwordConfirmation.value.value" :error-messages="passwordConfirmation.errorMessage.value" type="password" label="Password Confirmation" />     
+  <v-btn type="submit" :loading="formDisabled">Submit</v-btn>
+</v-form>
 </template>
 
 <script setup lang="ts">

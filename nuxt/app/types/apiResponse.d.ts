@@ -5,6 +5,13 @@ export type Vendor = {
   email: string;
 };
 
+export type Customer = {
+  id: number;
+  first_name: string;
+  last_name: string;
+  email: string;
+};
+
 export type AuthorizationErrorResponse = {
   error: string;
 };

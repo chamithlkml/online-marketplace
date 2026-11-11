@@ -14,7 +14,9 @@ export default defineNuxtConfig({
       /* module specific options */
     },
     vuetifyOptions: {
-      /* vuetify options */
+      theme: {
+        defaultTheme: 'light',
+      },
     }
   },
   compatibilityDate: '2025-07-15',
@@ -31,5 +33,8 @@ export default defineNuxtConfig({
   devServer: {
     host: '0.0.0.0',
     port: 8000,
-  }
+  },
+  routeRules: {
+    '/vendors/**': { appLayout: 'vendor' },
+  },
 })

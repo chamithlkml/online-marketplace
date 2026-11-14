@@ -16,6 +16,7 @@ const groups = computed<NavGroup[]>(() => [
   { name: 'Vendor', submenu: vendor.value
     ? [
         { title: 'Dashboard', value: 'dashboard', props: { to: '/vendors/dashboard' } },
+        { title: 'Shops', value: 'shops', props: { to: '/vendors/shops' } },
         { title: 'Sign Out', value: 'sign-out', props: { click: logout } },
       ]
     : [

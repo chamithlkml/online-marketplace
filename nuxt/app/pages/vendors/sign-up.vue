@@ -11,13 +11,15 @@ const createVendor = async(values: SignUpParams) => {
   type VendorResponse = ApiResponse<Vendor>;
   const { data, error }: VendorResponse = await createUser(values.firstName, values.lastName, values.email, values.password);
   
+  const { showFlashMessage, showApiError } = useFlashMessage();
+
   if (error) {
-    const { showFlashMessage } = useFlashMessage();
-    const errorMessage = error.data?.errors ?? error.message;
-    showFlashMessage(errorMessage, FlashMessageTypes.ERROR);
+    showApiError(error);
     formDisabled.value = false;
   } else if (data) {
     return await navigateTo('/vendors/dashboard');
+  } else {
+    showFlashMessage("Unexpected error occurred. Please try again.", FlashMessageTypes.ERROR, 10);
   }
 };
 

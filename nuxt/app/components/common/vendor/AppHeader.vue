@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useAuthentication } from '~/composables/useAuthentication';
 import type { Vendor } from '~/types/apiResponse';
+import type { NavGroup } from '~/types/components';
+import GlidingNavigator from '~/components/common/nav/GlidingNavigator.vue';
 
 const { currentUser: vendor, fetchCurrentUser, logoutUser: logoutVendor } = useAuthentication<Vendor>('vendor', 'vendors');
 await fetchCurrentUser();
@@ -9,6 +11,20 @@ const logout = async() => {
   await logoutVendor();
   return await navigateTo('/vendors/sign-in');
 }
+
+const groups = computed<NavGroup[]>(() => [
+  { name: 'Vendor', submenu: vendor.value
+    ? [
+        { title: 'Dashboard', value: 'dashboard', props: { to: '/vendors/dashboard' } },
+        { title: 'Sign Out', value: 'sign-out', props: { click: logout } },
+      ]
+    : [
+        { title: 'Sign In', value: 'sign-in', props: { to: '/vendors/sign-in' } },
+        { title: 'Sign Up', value: 'sign-up', props: { to: '/vendors/sign-up' } },
+      ],
+  },
+]);
+
 </script>
 
 <template>
@@ -17,13 +33,7 @@ const logout = async() => {
     <v-app-bar-nav-icon />
   </template>
   <v-app-bar-title><NuxtLink to="/" class="text-decoration-none">Online Marketplace</NuxtLink></v-app-bar-title>
-  <template v-if="vendor">
-    <v-btn to="/vendors/dashboard">{{ vendor.first_name }}</v-btn>
-    <v-btn @click="logout">Sign Out</v-btn>
-  </template>
-  <template v-else>
-    <v-btn to="/vendors/sign-up">Sign Up as a Vendor</v-btn>
-    <v-btn to="/vendors/sign-in">Vendor Sign In</v-btn>
-  </template>
+  
+  <GlidingNavigator :groups="groups" />
 </v-app-bar>
 </template>

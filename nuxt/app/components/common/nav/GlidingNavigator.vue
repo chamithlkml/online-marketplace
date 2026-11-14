@@ -73,12 +73,6 @@
     clearTimeout(closeTimeout)
     closeTimeout = window.setTimeout(() => menu.value = false, 600)
   }
-
-  function clickEventHandler(func: (() => unknown) | undefined) {
-    if(func) {
-      func();
-    }
-  }
 </script>
 
 <style>

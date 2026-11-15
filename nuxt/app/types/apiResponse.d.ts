@@ -12,12 +12,21 @@ export type Customer = {
   email: string;
 };
 
+export type Shop = {
+  id: number;
+  name: string;
+  slug: string;
+  status: "pending" | "active" | "disabled",
+  average_rating: number;
+  review_count: number;
+};
+
 export type AuthorizationErrorResponse = {
   error: string;
 };
 
 export type ErrorResponse = {
-  errors: string;
+  errors: string | string[];
 }
 
 export type SerializableValue = string | number | boolean | null;
@@ -34,7 +43,24 @@ export type ApiError = {
   message: string;
 };
 
-export interface ApiResponse<T> {
+export type ApiResponse<T> = {
     data?: T;
     error?: ApiError;
-}
+};
+
+export type Pagination = {
+  page:  number;
+  last: number;
+  count: number;
+  last_url: string;
+};
+
+export type PaginatedResponse<T> = {
+  pagy: Pagination;
+  data: T[];
+};
+
+export type PaginatedApiResponse<T> = {
+  data?: PaginatedResponse<T>;
+  error?: ApiError;
+};

@@ -1,5 +1,10 @@
 import { useApi } from '~/composables/useApi';
-import type { Shop, ApiResponse, PaginatedApiResponse, PaginatedResponse } from "~/types/apiResponse";
+import type {
+  Shop,
+  ApiResponse,
+  PaginatedApiResponse,
+  PaginatedResponse,
+} from "~/types/apiResponse";
 
 export const useShops = () => {
   const { callApi } = useApi();
@@ -14,8 +19,8 @@ export const useShops = () => {
   }
 
 
-  const getShops = async(): Promise<PaginatedApiResponse<Shop>> => {
-    return await callApi<PaginatedResponse<Shop>>("/shops", "GET");
+  const getShops = async(queryString: Ref<string>): Promise<PaginatedApiResponse<Shop>> => {
+    return await callApi<PaginatedResponse<Shop>>(`/shops?${ queryString.value }`, "GET");
   }
 
   return {

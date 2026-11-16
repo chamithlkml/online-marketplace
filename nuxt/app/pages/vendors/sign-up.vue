@@ -4,6 +4,7 @@ import type { Vendor, ApiResponse } from '~/types/apiResponse';
 import { useAuthentication } from '~/composables/useAuthentication';
 import { useFlashMessage, FlashMessageTypes } from '~/composables/useFlashMessage';
 import SignUp from '~/components/auth/SignUp.vue';
+import { showApiError } from '~/utils/misc';
 
 const formDisabled = ref(false);
 const createVendor = async(values: SignUpParams) => {
@@ -11,7 +12,7 @@ const createVendor = async(values: SignUpParams) => {
   type VendorResponse = ApiResponse<Vendor>;
   const { data, error }: VendorResponse = await createUser(values.firstName, values.lastName, values.email, values.password);
   
-  const { showFlashMessage, showApiError } = useFlashMessage();
+  const { showFlashMessage } = useFlashMessage();
 
   if (error) {
     showApiError(error);

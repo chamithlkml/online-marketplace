@@ -6,4 +6,8 @@ class ShopPolicy < ApplicationPolicy
   def index?
     user.class == Vendor && record.all? { |r| r.vendor == user }
   end
+
+  def show?
+    record.vendor == user
+  end
 end

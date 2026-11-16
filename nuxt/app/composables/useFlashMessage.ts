@@ -1,5 +1,3 @@
-import type { ApiError } from "~/types/apiResponse";
-
 export enum FlashMessageTypes {
   SUCCESS = 'success',
   INFO = 'info',
@@ -30,20 +28,11 @@ export const useFlashMessage = () => {
     flashType.value = undefined;
   }
 
-  const showApiError = (error: ApiError) => {
-    function getStringMessage(message: string | string[]){
-      return Array.isArray(message) ? message.join(',') : message;
-    }
-    const errorMessage = getStringMessage(error.data?.errors ?? error.message);
-    showFlashMessage(errorMessage, FlashMessageTypes.ERROR);
-  }
-
   return {
     flashMessage,
     flashType,
     flashVisible,
     showFlashMessage,
     clearFlashMessage,
-    showApiError,
   }
 };

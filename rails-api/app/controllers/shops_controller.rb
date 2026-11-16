@@ -17,6 +17,13 @@ class ShopsController < ApplicationController
     }, status: :ok
   end
 
+  def show
+    @shop = current_vendor.shops.find(params[:id])
+    authorize @shop
+
+    render json: ShopResource.new(@shop).serialize, status: :ok
+  end
+
   private
 
   def shop_params

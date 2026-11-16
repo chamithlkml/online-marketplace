@@ -16,15 +16,20 @@ export const useShops = () => {
       }
     };
     return await callApi<Shop>("/shops", "POST", {}, payload)
-  }
+  };
 
 
   const getShops = async(queryString: Ref<string>): Promise<PaginatedApiResponse<Shop>> => {
     return await callApi<PaginatedResponse<Shop>>(`/shops?${ queryString.value }`, "GET");
-  }
+  };
+
+  const getShop = async(id: string): Promise<ApiResponse<Shop>> => {
+    return await callApi<Shop>(`/shops/${id}`, "GET");
+  };
 
   return {
     createShop,
     getShops,
+    getShop
   }
 };

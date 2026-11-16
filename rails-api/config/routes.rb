@@ -5,7 +5,7 @@ Rails.application.routes.draw do
       registrations: "vendors/registrations"
     }
     get "/vendors/me", to: "vendors#me"
-    resources :shops, only: [ :index, :create ]
+    resources :shops, only: [ :index, :show, :create ]
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

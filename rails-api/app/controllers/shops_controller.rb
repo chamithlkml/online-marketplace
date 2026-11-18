@@ -1,4 +1,4 @@
-class ShopsController < ApplicationController
+class ShopsController < VendorApplicationController
   def create
     @shop = current_vendor.shops.build(shop_params)
     authorize @shop

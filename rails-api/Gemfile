@@ -70,6 +70,8 @@ group :development, :test do
   gem "shoulda-matchers", "~> 8.0"
 
   gem "faker", "~> 3.8"
+
+  gem "solargraph", "~> 0.60.1"
 end
 
 gem "pagy", "~> 43.8"

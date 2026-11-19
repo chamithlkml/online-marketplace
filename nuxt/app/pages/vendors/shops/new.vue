@@ -17,6 +17,7 @@ import { useField, useForm } from 'vee-validate';
 import { useShops } from '~/composables/useShops';
 import type { Shop, ApiResponse } from '~/types/apiResponse';
 import { useFlashMessage, FlashMessageTypes } from '~/composables/useFlashMessage';
+import { showApiError } from '~/utils/misc';
 
 const { handleSubmit } = useForm({
   validationSchema: {
@@ -38,7 +39,7 @@ const submit = handleSubmit(async(values) => {
 
   const { data: shop, error }: ShopResponse = await createShop(values.name);
 
-  const { showFlashMessage, showApiError } = useFlashMessage();
+  const { showFlashMessage } = useFlashMessage();
 
   if(error){
     showApiError(error);

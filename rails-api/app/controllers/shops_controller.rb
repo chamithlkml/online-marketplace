@@ -1,4 +1,4 @@
-class ShopsController < ApplicationController
+class ShopsController < VendorApplicationController
   def create
     @shop = current_vendor.shops.build(shop_params)
     authorize @shop
@@ -15,6 +15,13 @@ class ShopsController < ApplicationController
       pagy: pagy_hash(@pagy),
       data: ShopResource.new(@shops).serializable_hash
     }, status: :ok
+  end
+
+  def show
+    @shop = current_vendor.shops.find(params[:id])
+    authorize @shop
+
+    render json: ShopResource.new(@shop).serialize, status: :ok
   end
 
   private

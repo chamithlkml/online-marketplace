@@ -13,15 +13,19 @@
       :items-per-page-options="itemsPerPageOptions"
       item-value="name"
       @update:options="loadItems"
-    ></v-data-table-server>
+    >
+      <template #[`item.name`]="{ item: { name, id } }">
+        <NuxtLink :to="`/vendors/shops/${id}`">{{ name }}</NuxtLink>
+      </template>
+    </v-data-table-server>
   </div>
 </div>
 </template>
 
 <script setup lang="ts">
-import { useFlashMessage } from "~/composables/useFlashMessage";
 import { useShops } from "~/composables/useShops";
 import type { Shop } from "~/types/apiResponse";
+import { showApiError } from "~/utils/misc";
 
 const serverItems = ref<Shop[]>([]);
 const totalItems = ref<number>(0);
@@ -58,7 +62,6 @@ if( newData ) {
 
   if (apiError) {
     loading.value = false;
-    const { showApiError } = useFlashMessage();
     showApiError(apiError);
   } else if(shopsResponse) {
     loading.value = false;

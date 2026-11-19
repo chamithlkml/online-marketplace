@@ -2,7 +2,7 @@
 import type { SignInParams } from '~/types/forms';
 import type { Vendor, ApiResponse } from '~/types/apiResponse';
 import { useAuthentication } from '~/composables/useAuthentication';
-import { useFlashMessage } from '~/composables/useFlashMessage';
+import { showApiError } from '~/utils/misc';
 import SignIn from '~/components/auth/SignIn.vue';
 
 const formDisabled = ref(false);
@@ -12,7 +12,6 @@ const loginVendor = async(values: SignInParams) => {
   const { data, error }: VendorResponse = await loginUser(values.email, values.password);
   
   if (error) {
-    const { showApiError } = useFlashMessage();
     showApiError(error);
     formDisabled.value = false;
   } else if (data) {

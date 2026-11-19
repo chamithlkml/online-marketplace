@@ -18,7 +18,7 @@ export type Shop = {
   slug: string;
   status: "pending" | "active" | "disabled",
   average_rating: number;
-  review_count: number;
+  reviews_count: number;
 };
 
 export type AuthorizationErrorResponse = {

@@ -7,9 +7,9 @@ class Shop < ApplicationRecord
   slug :name
 
   belongs_to :vendor
-  # has_many :products, dependent: :destroy
-  # has_many :reviews, as: :reviewable, dependent: :destroy
-  # has_many :follows, dependent: :destroy
+  has_many :products, dependent: :destroy
+  has_many :reviews, as: :reviewable, dependent: :destroy
+  has_many :follows, dependent: :destroy
   def self.ransackable_attributes(auth_object = nil)
     return [] unless auth_object == :vendor
 

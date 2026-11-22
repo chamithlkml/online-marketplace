@@ -17,5 +17,9 @@ module ApiErrorHandling
     rescue_from Pundit::NotAuthorizedError do
       render json: { errors: [ "You are not authorized to perform this action." ] }, status: :forbidden
     end
+
+    rescue_from ActiveRecord::RecordNotDestroyed do |e|
+      render json: { errors: e.record.errors.full_messages || [ e.message ] }, status: :unprocessable_entity
+    end
   end
 end

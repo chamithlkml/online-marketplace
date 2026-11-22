@@ -24,6 +24,14 @@ class ShopsController < VendorApplicationController
     render json: ShopResource.new(@shop).serialize, status: :ok
   end
 
+  def destroy
+    @shop = current_vendor.shops.find(params[:id])
+    authorize @shop
+    @shop.destroy!
+
+    head :no_content
+  end
+
   private
 
   def shop_params

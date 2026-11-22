@@ -42,4 +42,19 @@ RSpec.describe "POST /api/v1/shops", type: :request do
     expect(response).to have_http_status(200)
     expect(response.parsed_body[:data]).to include(a_hash_including("id" => shop.id))
   end
+
+  it "shows the shop by id" do
+    shop = create(:shop, vendor: vendor)
+
+    get "/api/v1/shops/#{shop.id}", as: :json
+    expect(response).to have_http_status(200)
+    expect(response.parsed_body[:id]).to eq(shop.id)
+  end
+
+  it "destroys the shop by id" do
+    shop = create(:shop, vendor: vendor)
+
+    delete "/api/v1/shops/#{shop.id}", as: :json
+    expect(response).to have_http_status(204)
+  end
 end

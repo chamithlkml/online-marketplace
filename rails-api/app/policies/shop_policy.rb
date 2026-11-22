@@ -10,4 +10,8 @@ class ShopPolicy < ApplicationPolicy
   def show?
     record.vendor == user
   end
+
+  def destroy?
+    record.vendor == user
+  end
 end

@@ -12,6 +12,7 @@ Rails.application.routes.draw do
     }
     get "/customers/me", to: "customers#me"
     resources :shops, only: [ :index, :show, :create, :destroy ]
+    resources :categories, only: [ :index, :show ]
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

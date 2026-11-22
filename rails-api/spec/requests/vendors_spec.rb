@@ -41,14 +41,14 @@ RSpec.describe "POST /api/v1/vendors", type: :request do
     required_params = [ :first_name, :last_name, :email, :password ]
     required_params.each do |req_param|
       post "/api/v1/vendors", params: build_params({ vendor: { req_param => nil } }), as: :json
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(response.parsed_body[:errors]).to be_present
     end
   end
 
   it "returns an error message when password confirmation does not match" do
     post "/api/v1/vendors", params: build_params({ vendor: { password_confirmation: 'somethingelse' } }), as: :json
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response).to have_http_status(:unprocessable_content)
     expect(response.parsed_body[:errors]).to include("Password confirmation doesn't match")
   end
 

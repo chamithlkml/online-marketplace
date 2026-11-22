@@ -24,6 +24,15 @@ class ShopsController < VendorApplicationController
     render json: ShopResource.new(@shop).serialize, status: :ok
   end
 
+  def update
+    @shop = current_vendor.shops.find(params[:id])
+    authorize @shop
+
+    @shop.update!(shop_update_params)
+
+    render json: ShopResource.new(@shop).serialize, status: :ok
+  end
+
   def destroy
     @shop = current_vendor.shops.find(params[:id])
     authorize @shop
@@ -33,6 +42,10 @@ class ShopsController < VendorApplicationController
   end
 
   private
+
+  def shop_update_params
+    params.expect(shop: [ :name, :status ])
+  end
 
   def shop_params
     params.expect(shop: [ :name ])

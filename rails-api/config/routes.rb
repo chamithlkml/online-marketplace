@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-  get "products/destroy"
   scope "api/v1" do
     devise_for :vendors, controllers: {
       sessions: "vendors/sessions",
@@ -11,8 +10,9 @@ Rails.application.routes.draw do
       registrations: "customers/registrations"
     }
     get "/customers/me", to: "customers#me"
-    resources :shops, only: [ :index, :show, :create, :destroy ]
+    resources :shops, only: [ :index, :show, :create, :update, :destroy ]
     resources :categories, only: [ :index, :show ]
+    resources :products, only: [ :create, :index ]
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

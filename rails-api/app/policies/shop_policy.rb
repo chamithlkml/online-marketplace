@@ -11,6 +11,10 @@ class ShopPolicy < ApplicationPolicy
     record.vendor == user
   end
 
+  def update?
+    record.vendor == user
+  end
+
   def destroy?
     record.vendor == user
   end

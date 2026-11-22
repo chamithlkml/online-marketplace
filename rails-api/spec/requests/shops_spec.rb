@@ -51,6 +51,22 @@ RSpec.describe "POST /api/v1/shops", type: :request do
     expect(response.parsed_body[:id]).to eq(shop.id)
   end
 
+  it "updates shop attributes" do
+    shop = create(:shop, vendor: vendor, name: 'Test 1')
+    expect(shop.name).to eq('Test 1')
+    expect(shop.status).to eq('pending')
+    update_params = {
+      shop: {
+        name: 'Test 2',
+        status: 'active'
+      }
+    }
+    put "/api/v1/shops/#{shop.id}", params: update_params, as: :json
+    expect(response).to have_http_status(200)
+    expect(response.parsed_body[:name]).to eq('Test 2')
+    expect(response.parsed_body[:status]).to eq('active')
+  end
+
   it "destroys the shop by id" do
     shop = create(:shop, vendor: vendor)
 

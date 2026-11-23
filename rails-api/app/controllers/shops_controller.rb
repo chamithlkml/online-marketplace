@@ -3,13 +3,14 @@ class ShopsController < VendorApplicationController
     @shop = current_vendor.shops.build(shop_params)
     authorize @shop
     @shop.save!
-    render json: ShopResource.new(@shop).serialize, status: 201
+    render json: ShopResource.new(@shop).serialize, status: :created
   end
 
   def index
-    @q = current_vendor.shops.includes(:vendor).ransack(params[:q], auth_object: set_ransack_auth_object)
+    authorize
+    @q = current_vendor.shops.ransack(params[:q], auth_object: set_ransack_auth_object)
+    @q.sorts = "id desc" if @q.sorts.empty?
     @pagy, @shops = pagy(:offset, @q.result)
-    authorize @shops
 
     render json: {
       pagy: pagy_hash(@pagy),

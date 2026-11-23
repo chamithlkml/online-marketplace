@@ -10,9 +10,12 @@ Rails.application.routes.draw do
       registrations: "customers/registrations"
     }
     get "/customers/me", to: "customers#me"
-    resources :shops, only: [ :index, :show, :create, :update, :destroy ]
+    resources :shops, only: [ :index, :show, :create, :update, :destroy ], shallow: true do
+      resources :products, only: [ :create, :index, :show, :update, :destroy ] do
+        resources :product_variants, only: [ :create, :index, :show, :update, :destroy ]
+      end
+    end
     resources :categories, only: [ :index, :show ]
-    resources :products, only: [ :create, :index ]
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

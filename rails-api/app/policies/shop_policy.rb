@@ -1,10 +1,10 @@
 class ShopPolicy < ApplicationPolicy
   def create?
-    user.class == Vendor
+    record.vendor == user
   end
 
   def index?
-    user.class == Vendor && record.all? { |r| r.vendor == user }
+    user.present? && user.class == Vendor
   end
 
   def show?

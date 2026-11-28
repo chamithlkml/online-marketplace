@@ -82,4 +82,31 @@ RSpec.describe "POST /api/v1/shops", type: :request do
     expect(response.parsed_body[:data]).not_to be_empty
     expect(response.parsed_body[:data].first[:id]).to eq(shop.id)
   end
+
+  it "returns vendor shop" do
+    shop = create(:shop, vendor: vendor)
+    get "/api/v1/shops/#{shop.id}", as: :json
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body[:id]).to eq(shop.id)
+  end
+
+  it "updates shop" do
+    shop = create(:shop, vendor: vendor, name: "Test Shop")
+    get "/api/v1/shops/#{shop.id}", as: :json
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body[:name]).to eq("Test Shop")
+    sign_in vendor
+    put "/api/v1/shops/#{shop.id}", params: { shop: { name: "Changed Name" } }, as: :json
+    expect(response).to have_http_status(:ok)
+    sign_in vendor
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body[:name]).to eq("Changed Name")
+  end
+
+  it "destroys shop" do
+    shop = create(:shop, vendor: vendor)
+    expect do
+      delete "/api/v1/shops/#{shop.id}", as: :json
+    end.to change(Shop, :count).by(-1)
+  end
 end

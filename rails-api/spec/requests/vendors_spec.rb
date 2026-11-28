@@ -14,15 +14,14 @@ RSpec.describe "POST /api/v1/vendors", type: :request do
       }
     }
   end
-  
+
   def build_params(overrides = {})
     valid_params.deep_merge(overrides)
   end
-  
+
   def sign_in_via_api
     post "/api/v1/vendors/sign_in", params: { vendor: { email: vendor.email, password: '1q2w3e4r5t' } }, as: :json
     expect(response).to have_http_status(:ok)
-
   end
 
   it "creates a vendor" do

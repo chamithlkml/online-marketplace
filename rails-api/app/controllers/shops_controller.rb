@@ -7,8 +7,8 @@ class ShopsController < VendorApplicationController
   end
 
   def index
-    authorize
-    @q = current_vendor.shops.ransack(params[:q], auth_object: set_ransack_auth_object)
+    @shops = policy_scope(Shop)
+    @q = @shops.ransack(params[:q], auth_object: set_ransack_auth_object)
     @q.sorts = "id desc" if @q.sorts.empty?
     @pagy, @shops = pagy(:offset, @q.result)
 

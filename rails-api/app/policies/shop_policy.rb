@@ -1,10 +1,19 @@
 class ShopPolicy < ApplicationPolicy
-  def create?
-    record.vendor == user
+  class Scope < ApplicationPolicy::Scope
+    def resolve
+      case user
+      when Vendor
+        scope.where(vendor: user)
+      when Customer
+        scope.where(status: :active)
+      else
+        raise Pundit::NotAuthorizedError, "Not allowed to perform this action"
+      end
+    end
   end
 
-  def index?
-    user.present? && user.class == Vendor
+  def create?
+    record.vendor == user
   end
 
   def show?

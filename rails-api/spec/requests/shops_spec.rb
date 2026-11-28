@@ -12,7 +12,7 @@ RSpec.describe "POST /api/v1/shops", type: :request do
       }
     }
   end
-  def build_params(overrides)
+  def build_params(overrides = {})
     valid_params.deep_merge(overrides)
   end
   it "creates a shop" do
@@ -72,5 +72,14 @@ RSpec.describe "POST /api/v1/shops", type: :request do
 
     delete "/api/v1/shops/#{shop.id}", as: :json
     expect(response).to have_http_status(204)
+  end
+
+  it "returns vendor shops" do
+    shop = create(:shop, vendor: vendor)
+
+    get "/api/v1/shops", as: :json
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body[:data]).not_to be_empty
+    expect(response.parsed_body[:data].first[:id]).to eq(shop.id)
   end
 end

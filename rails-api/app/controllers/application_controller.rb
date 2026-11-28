@@ -6,6 +6,14 @@ class ApplicationController < ActionController::API
   include RansackDataHandler
   include ActionController::MimeResponds
 
-  after_action :verify_authorized, unless: :devise_controller?
+  after_action :verify_pundit_authorization, unless: :devise_controller?
   respond_to :json
+
+  private def verify_pundit_authorization
+    if action_name == "index"
+      verify_policy_scoped
+    else
+      verify_authorized
+    end
+  end
 end

@@ -10,8 +10,8 @@ class ProductsController < VendorApplicationController
 
   def index
     @shop = current_vendor.shops.find(params.expect(:shop_id))
-    authorize @shop, :show?, policy_class: ShopPolicy
-    @q = @shop.products.includes(:category).ransack(params[:q], auth_object: set_ransack_auth_object)
+    @products = policy_scope(@shop.products.includes(:category))
+    @q = @products.ransack(params[:q], auth_object: set_ransack_auth_object)
     @q.sorts = "id desc" if @q.sorts.empty?
 
     @pagy, @products = pagy(:offset, @q.result(distinct: true))
@@ -26,7 +26,7 @@ class ProductsController < VendorApplicationController
     @product = current_vendor.products.find(params.expect(:id))
     authorize @product
 
-    render json: ProductResource.new(@product).serialize, status: :created
+    render json: ProductResource.new(@product).serialize, status: :ok
   end
 
   def update
@@ -35,7 +35,7 @@ class ProductsController < VendorApplicationController
 
     @product.update!(product_update_params)
 
-    render json: ProductResource.new(@product).serialize, status: :created
+    render json: ProductResource.new(@product).serialize, status: :ok
   end
 
   def destroy

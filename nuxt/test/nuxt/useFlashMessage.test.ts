@@ -13,7 +13,8 @@ describe('useFlashMessage', () => {
   });
 
   test('showFlashMessage', async() => {
-    const { flashMessage, flashType, flashVisible, showFlashMessage, clearFlashMessage } = flash;
+    const { getFlashMessageStatus, showFlashMessage, clearFlashMessage } = flash;
+    const { flashMessage, flashType, flashVisible } = getFlashMessageStatus();
     showFlashMessage('Test message', FlashMessageTypes.INFO);
     expect(flashMessage.value).toBe('Test message');
     expect(flashType.value).toBe(FlashMessageTypes.INFO);

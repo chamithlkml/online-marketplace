@@ -12,5 +12,6 @@
 </template>
 
 <script setup lang="ts">
-const { flashMessage, flashType, flashVisible, clearFlashMessage } = useFlashMessage();
+const { getFlashMessageStatus, clearFlashMessage } = useFlashMessage();
+const { flashMessage, flashType, flashVisible } = getFlashMessageStatus();
 </script>

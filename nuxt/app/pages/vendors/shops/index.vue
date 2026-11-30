@@ -56,20 +56,18 @@ if(error.value) {
 }
 
 watch(data, async(newData) => {
+  if( newData ) {
+    const { data: shopsResponse, error: apiError } = newData;
 
-if( newData ) {
-  const { data: shopsResponse, error: apiError } = newData;
-
-  if (apiError) {
-    loading.value = false;
-    showApiError(apiError);
-  } else if(shopsResponse) {
-    loading.value = false;
-    serverItems.value = shopsResponse.data;
-    totalItems.value = shopsResponse.pagy.count
+    if (apiError) {
+      loading.value = false;
+      showApiError(apiError);
+    } else if(shopsResponse) {
+      loading.value = false;
+      serverItems.value = shopsResponse.data;
+      totalItems.value = shopsResponse.pagy.count
+    }
   }
-}
-
 });
 
 const headers = ref([

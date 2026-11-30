@@ -59,13 +59,13 @@ follows
   id, follower_id/user_id (FK → users), shop_id (FK)
 
 
-Practice කරන්න හොඳම application එකක් තමයි Multi-vendor Marketplace එකක් (Etsy වගේ). මේ domain එකේ money, inventory, time-based data, hierarchies, polymorphism ඔක්කොම ස්වාභාවිකව එනවා. ඒ නිසා easy queries වල සිට window functions සහ CTEs දක්වා practice කරන්න පුළුවන්.
+A Multi-vendor Marketplace (like Etsy) is one of the best applications to practise with. In this domain, money, inventory, time-based data, hierarchies and polymorphism all come up naturally. So you can practise everything from easy queries up to window functions and CTEs.
 
-Application එකේ ස්වභාවය
-Vendors ලා shops හදලා products විකුණනවා.
-Customers ලා products cart එකට දාලා order කරනවා. එක order එකක vendors කිහිප දෙනෙකුගේ items තියෙන්න පුළුවන්.
-Products වලට variants (size, colour) සහ stock තියෙනවා.
-Reviews, coupons, wishlists, price history තියෙනවා.
+About the application
+Vendors create shops and sell products.
+Customers add products to a cart and place orders. One order can have items from several vendors.
+Products have variants (size, colour) and stock.
+There are reviews, coupons, wishlists and price history.
 DB Architecture
 users
   id, email (unique, citext), name, role (enum: customer/vendor/admin),
@@ -118,57 +118,57 @@ wishlist_items
 
 follows                             ← self-referential many-to-many
   id, follower_id (FK → users), shop_id (FK)
-Practice කරන්න පුළුවන් ActiveRecord queries (අමාරුකම අනුව)
+ActiveRecord queries to practise (by difficulty)
 
 Level 1: Basics
 
-scope :active / scope :published_since(date) chain කිරීම.
-includes vs preload vs eager_load: N+1 detect කරලා fix කරන්න (bullet gem use කරන්න).
+Chaining scope :active / scope :published_since(date).
+includes vs preload vs eager_load: detect N+1 queries and fix them (use the bullet gem).
 joins(:category).where(categories: { slug: "books" })
 
 Level 2: Aggregations
 
-එක් එක් shop එකේ මේ මාසයේ revenue: joins + group + sum.
-Average rating 4 ට වැඩි products: having("AVG(reviews.rating) > ?", 4).
-කිසිම order එකක් නැති customers: left_joins(:orders).where(orders: { id: nil }) හෝ where.missing(:orders).
-Products 10 කට වඩා තියෙන categories.
+Revenue of each shop for this month: joins + group + sum.
+Products with an average rating above 4: having("AVG(reviews.rating) > ?", 4).
+Customers with no orders: left_joins(:orders).where(orders: { id: nil }) or where.missing(:orders).
+Categories with more than 10 products.
 
-Level 3: Subqueries සහ advanced
+Level 3: Subqueries and advanced
 
-හැම customer කෙනෙකුගේම අන්තිම order එක: DISTINCT ON හෝ subquery.
-එක් එක් category එකේ top 3 selling products: window function (ROW_NUMBER() OVER (PARTITION BY ...)).
-Category tree එකේ සියලු descendants: recursive CTE (Rails 7.1+ with_recursive).
-Order එකක් දාපු දවසේ variant එකේ price එක: price_histories එකෙන් correlated subquery.
-Monthly revenue එක සහ ඊට කලින් මාසයට වඩා % වෙනස: LAG() window function.
-products.metadata jsonb field එකෙන් filter කිරීම: where("metadata ->> 'material' = ?", "cotton").
-exists? / where(id: subquery) vs joins performance compare කිරීම (explain use කරන්න).
+The latest order of every customer: DISTINCT ON or a subquery.
+Top 3 selling products in each category: window function (ROW_NUMBER() OVER (PARTITION BY ...)).
+All descendants in the category tree: recursive CTE (Rails 7.1+ with_recursive).
+The variant's price on the day the order was placed: correlated subquery on price_histories.
+Monthly revenue and the % change from the previous month: LAG() window function.
+Filtering by the products.metadata jsonb field: where("metadata ->> 'material' = ?", "cotton").
+Comparing the performance of exists? / where(id: subquery) vs joins (use explain).
 
-Level 4: Concurrency සහ transactions
+Level 4: Concurrency and transactions
 
-Checkout: transaction එකක් ඇතුළේ stock අඩු කිරීම, lock (pessimistic) vs lock_version (optimistic).
-Coupon usage_count race condition: update_counters හෝ atomic UPDATE ... WHERE usage_count < usage_limit.
-Practice කරන්න පුළුවන් Migrations
+Checkout: reduce stock inside a transaction, lock (pessimistic) vs lock_version (optimistic).
+Coupon usage_count race condition: update_counters or an atomic UPDATE ... WHERE usage_count < usage_limit.
+Migrations to practise
 DB-level constraints: add_check_constraint, null: false, foreign_key: true.
-Partial index: default address එකක් එකයි කියලා enforce කරන්න.
+Partial index: enforce that a user has only one default address.
 Composite unique index: reviews, wishlists.
 Postgres enums (create_enum) vs integer enums.
 jsonb + GIN index.
-Reversible migrations: change එකේ reverse වෙන්නේ නැති දේවල් සඳහා up/down.
-Data migration: price_cents integer එකක් decimal වලින් convert කිරීම, හෝ shop_id order_items වලට backfill කිරීම (batches වලින් in_batches).
-Zero-downtime changes: column එකක් rename කිරීම පියවර කිහිපයකින්, algorithm: :concurrently index එකක්. (strong_migrations gem එකෙන් warnings බලන්න.)
+Reversible migrations: up/down for things that change cannot reverse.
+Data migration: convert the price_cents integer to a decimal, or backfill shop_id into order_items (in batches with in_batches).
+Zero-downtime changes: rename a column in several steps, add an index with algorithm: :concurrently. (Check the warnings from the strong_migrations gem.)
 Tests (RSpec)
 Model specs: validations, associations (shoulda-matchers), scopes.
-Query specs: හැම complex query එකකටම, edge cases තියෙන data set එකක් FactoryBot වලින් හදලා, හරියටම බලාපොරොත්තු වෙන records ටික එනවද කියලා assert කරන්න (empty results, ties, nulls, soft-deleted records).
-Query objects: TopProductsPerCategoryQuery වගේ complex queries app/queries එකට දාලා වෙනම test කරන්න.
-Constraint tests: validation skip කරලා (update_column) DB constraint එක ActiveRecord::StatementInvalid raise කරනවද කියලා බලන්න.
-N+1 tests: n_plus_one_control gem එකෙන්.
-Concurrency test: threads දෙකකින් එකම stock එක මිලදී ගන්න උත්සාහ කරලා oversell වෙනවද කියලා බලන්න.
-Migration tests: data migrations සඳහා, migrate කරන්න කලින් සහ පසු data check කරන්න.
-යෝජිත අනුපිළිවෙළ
-Schema එක migrations වලින් හදන්න (constraints සමග).
-Seeds: faker use කරලා records දහස් ගණනක් (performance බලන්න ඇති වෙන්න).
-Level 1 → 4 queries ලියන්න, හැම එකකටම spec එකක් ලියලා TDD විදියට.
-explain(:analyze) use කරලා indexes වල බලපෑම බලන්න.
+Query specs: for every complex query, build a data set with edge cases using FactoryBot and assert that exactly the expected records are returned (empty results, ties, nulls, soft-deleted records).
+Query objects: put complex queries like TopProductsPerCategoryQuery in app/queries and test them separately.
+Constraint tests: skip validations (update_column) and check that the DB constraint raises ActiveRecord::StatementInvalid.
+N+1 tests: with the n_plus_one_control gem.
+Concurrency test: try to buy the same stock from two threads and check whether it oversells.
+Migration tests: for data migrations, check the data before and after migrating.
+Suggested order
+Build the schema with migrations (with constraints).
+Seeds: use faker to create thousands of records (enough to see performance).
+Write the Level 1 → 4 queries, with a spec for each one, TDD style.
+Use explain(:analyze) to see the effect of indexes.
 
 
 [![Rails Style Guide](https://img.shields.io/badge/code_style-rubocop-brightgreen.svg)](https://github.com/rubocop/rubocop-rails)

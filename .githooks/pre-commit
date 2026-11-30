@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# AI code review before every commit
+DIFF=$(git diff --cached --diff-filter=ACMR)
+[ -z "$DIFF" ] && exit 0
+
+echo "🤖 Claude is reviewing staged changes..."
+
+REVIEW=$(echo "$DIFF" | claude -p "You are a strict senior reviewer for a Rails backend + Nuxt (Vue) frontend project.
+Review this staged git diff. Report only real problems: bugs, security issues, N+1 queries,
+missing authorization, missing tests, debug code (binding.pry, console.log), secrets.
+For each: file, line, problem, fix. Keep it short.
+The LAST line must be exactly 'VERDICT: PASS' or 'VERDICT: FAIL'.
+Use FAIL only for serious problems, not style.")
+
+echo "$REVIEW"
+
+if echo "$REVIEW" | tail -n 1 | grep -q "VERDICT: FAIL"; then
+  echo ""
+  echo "❌ Commit blocked by Claude review. Fix the issues, or skip with: git commit --no-verify"
+  exit 1
+fi
+exit 0

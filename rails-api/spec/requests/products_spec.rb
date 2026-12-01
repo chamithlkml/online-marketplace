@@ -97,6 +97,18 @@ RSpec.describe "Products API", type: :request do
     expect(response).to have_http_status(204)
   end
 
+  it 'does not destroy a product whose variant has order items' do
+    product = create(:product, shop: shop, category: category)
+    variant = create(:product_variant, product: product)
+    create(:order_item, product_variant: variant)
+    expect do
+      delete "/api/v1/products/#{product.id}", as: :json
+    end.not_to change(Product, :count)
+    expect(response).to have_http_status(422)
+    expect(response.parsed_body[:errors]).to include("Cannot delete record because dependent order items exist")
+    expect(variant.reload).to be_present
+  end
+
   it "does not destroy another vendor's product" do
     product = create(:product)
     expect do

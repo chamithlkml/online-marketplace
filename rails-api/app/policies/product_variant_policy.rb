@@ -31,6 +31,6 @@ class ProductVariantPolicy < ApplicationPolicy
   private
 
   def owner?
-    record.product.shop.vendor == user
+    record.product.shop.vendor_id == user.id
   end
 end

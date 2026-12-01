@@ -5,8 +5,8 @@ class ProductVariant < ApplicationRecord
   validates :stock_quantity, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
   belongs_to :product
-  has_many :order_items, dependent: :destroy
-  has_many :price_histories, dependent: :destroy
+  has_many :order_items, dependent: :restrict_with_error
+  has_many :price_histories
   has_many :reviews, as: :reviewable, dependent: :destroy
   has_many :wishlist_items, dependent: :destroy
 

@@ -33,7 +33,10 @@ class ProductVariantsController < VendorApplicationController
     @product_variant = current_vendor.product_variants.find(params.expect(:id))
     authorize @product_variant
 
-    @product_variant.update!(product_variant_params)
+    attrs = product_variant_update_params
+    raise PreconditionRequiredError, "lock_version is required" if attrs[:lock_version].blank?
+
+    @product_variant.update!(attrs)
 
     render json: ProductVariantResource.new(@product_variant).serialize, status: :ok
   end
@@ -51,6 +54,12 @@ class ProductVariantsController < VendorApplicationController
 
   def product_variant_params
     params.expect(product_variant: [ :sku, :name, :price_cents, :stock_quantity ])
+  end
+
+  # lock_version comes from the client's last read, so a stale write raises
+  # ActiveRecord::StaleObjectError (409) instead of silently overwriting.
+  def product_variant_update_params
+    params.expect(product_variant: [ :sku, :name, :price_cents, :stock_quantity, :lock_version ])
   end
 
   def set_ransack_auth_object

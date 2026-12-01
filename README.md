@@ -26,10 +26,11 @@ products
   unique index: (shop_id, title)
 
 product_variants
-  id, product_id (FK), sku (unique, citext), name (citext), price_cents,
+  id, product_id (FK), sku (citext), name (citext), price_cents,
   stock_quantity (CHECK >= 0), reviews_count (counter cache),
   lock_version (optimistic locking)
-  unique index: (product_id, name)
+  partial unique index: (sku) WHERE deleted_at IS NULL
+  partial unique index: (product_id, name) WHERE deleted_at IS NULL
 
 price_histories                     ← time-series
   id, product_variant_id (FK), price_cents, changed_at

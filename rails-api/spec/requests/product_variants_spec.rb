@@ -115,7 +115,7 @@ RSpec.describe "Product Variants API", type: :request do
 
   it 'updates variant attributes using PUT /api/v1/product_variants/{id}' do
     variant = create(:product_variant, product: product, price_cents: 10_00)
-    put "/api/v1/product_variants/#{variant.id}", params: { product_variant: { price_cents: 12_00, stock_quantity: 5 } }, as: :json
+    put "/api/v1/product_variants/#{variant.id}", params: { product_variant: { price_cents: 12_00, stock_quantity: 5, lock_version: variant.lock_version } }, as: :json
     expect(response).to have_http_status(:ok)
     expect(response.parsed_body[:price_cents]).to eq(12_00)
     expect(response.parsed_body[:stock_quantity]).to eq(5)
@@ -123,14 +123,22 @@ RSpec.describe "Product Variants API", type: :request do
 
   it 'returns an error message when updating with a blank name' do
     variant = create(:product_variant, product: product)
-    put "/api/v1/product_variants/#{variant.id}", params: { product_variant: { name: '' } }, as: :json
+    put "/api/v1/product_variants/#{variant.id}", params: { product_variant: { name: '', lock_version: variant.lock_version } }, as: :json
     expect(response).to have_http_status(422)
     expect(response.parsed_body[:errors]).to include("Name can't be blank")
   end
 
+  it 'returns 428 when updating without lock_version' do
+    variant = create(:product_variant, product: product, stock_quantity: 10)
+    put "/api/v1/product_variants/#{variant.id}", params: { product_variant: { stock_quantity: 5 } }, as: :json
+    expect(response).to have_http_status(:precondition_required)
+    expect(response.parsed_body[:errors]).to include("lock_version is required")
+    expect(variant.reload.stock_quantity).to eq(10)
+  end
+
   it "does not update another vendor's variant" do
     variant = create(:product_variant)
-    put "/api/v1/product_variants/#{variant.id}", params: { product_variant: { name: 'Hacked' } }, as: :json
+    put "/api/v1/product_variants/#{variant.id}", params: { product_variant: { name: 'Hacked', lock_version: variant.lock_version } }, as: :json
     expect(response).to have_http_status(:not_found)
     expect(variant.reload.name).not_to eq('Hacked')
   end
@@ -141,6 +149,58 @@ RSpec.describe "Product Variants API", type: :request do
       delete "/api/v1/product_variants/#{variant.id}", as: :json
     end.to change(ProductVariant, :count).by(-1)
     expect(response).to have_http_status(204)
+  end
+
+  it 'does not destroy a variant that has order items' do
+    variant = create(:product_variant, product: product)
+    create(:order_item, product_variant: variant)
+    expect do
+      delete "/api/v1/product_variants/#{variant.id}", as: :json
+    end.not_to change(ProductVariant, :count)
+    expect(response).to have_http_status(422)
+    expect(response.parsed_body[:errors]).to include("Cannot delete record because dependent order items exist")
+  end
+
+  it 'allows reusing the sku and name of a soft-deleted variant' do
+    variant = create(:product_variant, product: product, sku: 'SKU-RED-M', name: 'Red / M')
+    variant.destroy!
+    post "/api/v1/products/#{product.id}/product_variants", params: valid_params, as: :json
+    expect(response).to have_http_status(:created)
+  end
+
+  it 'returns lock_version and accepts an update with the current lock_version' do
+    variant = create(:product_variant, product: product)
+    get "/api/v1/product_variants/#{variant.id}", as: :json
+    lock_version = response.parsed_body[:lock_version]
+
+    sign_in vendor # the Devise test sign-in only lasts one request
+    put "/api/v1/product_variants/#{variant.id}",
+        params: { product_variant: { stock_quantity: 5, lock_version: lock_version } }, as: :json
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body[:lock_version]).to eq(lock_version + 1)
+  end
+
+  it 'returns 409 when updating with a stale lock_version' do
+    variant = create(:product_variant, product: product, stock_quantity: 10)
+    stale_lock_version = variant.lock_version
+    variant.update!(stock_quantity: 8) # another client saves first
+
+    put "/api/v1/product_variants/#{variant.id}",
+        params: { product_variant: { stock_quantity: 5, lock_version: stale_lock_version } }, as: :json
+    expect(response).to have_http_status(:conflict)
+    expect(response.parsed_body[:errors]).to be_present
+    expect(variant.reload.stock_quantity).to eq(8)
+  end
+
+  it 'soft-deletes wishlist items and reviews together with the variant' do
+    variant = create(:product_variant, product: product)
+    wishlist_item = create(:wishlist_item, product_variant: variant)
+    review = create(:review, :for_product_variant, reviewable: variant)
+    delete "/api/v1/product_variants/#{variant.id}", as: :json
+    expect(response).to have_http_status(204)
+    expect(WishlistItem.find_by(id: wishlist_item.id)).to be_nil
+    expect(Review.find_by(id: review.id)).to be_nil
+    expect(Review.with_deleted.find(review.id)).to be_present
   end
 
   it "does not destroy another vendor's variant" do

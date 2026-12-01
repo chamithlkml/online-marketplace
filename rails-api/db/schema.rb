@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_18_223644) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "pg_catalog.plpgsql"
@@ -161,9 +161,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_223644) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["deleted_at"], name: "index_product_variants_on_deleted_at"
-    t.index ["product_id", "name"], name: "index_product_variants_on_product_id_and_name", unique: true
+    t.index ["product_id", "name"], name: "index_product_variants_on_product_id_and_name", unique: true, where: "(deleted_at IS NULL)"
     t.index ["product_id"], name: "index_product_variants_on_product_id"
-    t.index ["sku"], name: "index_product_variants_on_sku", unique: true
+    t.index ["sku"], name: "index_product_variants_on_sku", unique: true, where: "(deleted_at IS NULL)"
     t.check_constraint "stock_quantity >= 0", name: "stock_quantity_non_negative"
   end
 

@@ -2,6 +2,19 @@
 <div>
   <div class="text-title-large">Shops</div>
   <v-btn class="my-4" to="/vendors/shops/new">Create a new Shop</v-btn>
+  <v-form class="d-flex ga-2 align-center" data-testid="shop-search-form" @submit.prevent="submitSearch">
+    <v-text-field
+      v-model="searchInput"
+      label="Search by name"
+      prepend-inner-icon="mdi-magnify"
+      density="compact"
+      clearable
+      hide-details
+      data-testid="shop-search-input"
+      @click:clear="onClearSearch"
+    />
+    <v-btn type="submit" data-testid="shop-search-button">Search</v-btn>
+  </v-form>
   <div class="mt-4">
     <v-data-table-server
       v-model:items-per-page="itemsPerPage"
@@ -12,6 +25,7 @@
       :search="search"
       :items-per-page-options="itemsPerPageOptions"
       item-value="name"
+      no-data-text="No shops found"
       @update:options="loadItems"
     >
       <template #[`item.name`]="{ item: { name, id } }">
@@ -31,6 +45,9 @@ const serverItems = ref<Shop[]>([]);
 const totalItems = ref<number>(0);
 const loading = ref<boolean>(true);
 const search = ref<string>('');
+const searchInput = ref<string | null>('');
+const SEARCH_DEBOUNCE_MS = 500;
+let searchTimer: ReturnType<typeof setTimeout> | undefined;
 const query = ref<string>("");
 const itemsPerPage = ref(10);
 const itemsPerPageOptions = computed(() => [10, 25, 50, 100].map(o => ({ title: o.toString(), value: o })))
@@ -47,9 +64,29 @@ async function loadItems ({ page, itemsPerPage, sortBy }: { page: number, itemsP
   loading.value = true;
   const sortByFields = unref(sortBy);
   const sortQuery = sortByFields.map(({key, order}) => `q[s][]=${encodeURIComponent(`${key} ${order}`)}`).join('&');
-  query.value = `page[page]=${page}&page[limit]=${itemsPerPage}&${sortQuery}`;
+  const searchTerm = search.value.trim();
+  const searchQuery = searchTerm ? `q[name_i_cont]=${encodeURIComponent(searchTerm)}` : '';
+  query.value = [`page[page]=${page}`, `page[limit]=${itemsPerPage}`, sortQuery, searchQuery]
+    .filter(Boolean)
+    .join('&');
   await refreshNuxtData(['shops']);
 }
+
+// Debounced: only the last submission within SEARCH_DEBOUNCE_MS is applied.
+// Changing `search` makes v-data-table-server reset to page 1 and call loadItems.
+function submitSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    search.value = (searchInput.value ?? '').trim();
+  }, SEARCH_DEBOUNCE_MS);
+}
+
+function onClearSearch() {
+  searchInput.value = '';
+  submitSearch();
+}
+
+onBeforeUnmount(() => clearTimeout(searchTimer));
 
 if(error.value) {
   console.error(error.value);

@@ -2,61 +2,76 @@
 
 ## DB architecture
 
-users
-  id, email (unique, citext), name, role (enum: customer/vendor/admin),
-  created_at, deleted_at (soft delete)
+All tables have `created_at`, `updated_at` and `deleted_at` (soft delete via `acts_as_paranoid`).
+
+vendors                             ← Devise (devise-jwt)
+  id, email (unique), first_name, last_name, encrypted_password, jti (unique),
+  reset_password_token (unique)
+
+customers                           ← Devise (devise-jwt)
+  id, email (unique, citext), first_name, last_name, encrypted_password, jti (unique),
+  reset_password_token (unique)
 
 shops
-  id, user_id (FK, unique), name, slug (unique), status (enum), rating_cache
+  id, vendor_id (FK), name, slug, status (enum: pending/active/disabled),
+  average_rating (decimal 3,2), reviews_count (counter cache)
 
 categories                          ← self-referential tree
-  id, parent_id (FK → categories), name, slug, position
+  id, category_id (FK → categories, nullable = root), name, slug (unique), position
 
 products
-  id, shop_id (FK), category_id (FK), title, description,
-  status (enum: draft/active/archived), metadata (jsonb),
-  reviews_count (counter cache), published_at
+  id, shop_id (FK), category_id (FK), title (citext), description,
+  status (enum: draft/active/archived), metadata (jsonb, GIN index),
+  lock_version, published_at
+  unique index: (shop_id, title)
 
 product_variants
-  id, product_id (FK), sku (unique), name, price_cents,
-  stock_quantity (CHECK >= 0), lock_version (optimistic locking)
+  id, product_id (FK), sku (unique, citext), name (citext), price_cents,
+  stock_quantity (CHECK >= 0), reviews_count (counter cache),
+  lock_version (optimistic locking)
+  unique index: (product_id, name)
 
 price_histories                     ← time-series
   id, product_variant_id (FK), price_cents, changed_at
+  index: (product_variant_id, changed_at)
 
-addresses
-  id, user_id (FK), house_no, street, city, postcode, country_code, is_default
-  partial unique index: (user_id) WHERE is_default = true
-->user
-->order
+addresses                           ← polymorphic
+  id, addressable_type, addressable_id, house_no, street, city, postcode,
+  country_code, is_default
+  partial unique index: (addressable_type, addressable_id) WHERE is_default
+<- customer (has_many)
+<- order (has_one, shipping address)
 
 coupons
-  id, code (unique), discount_type (enum: percent/fixed), value,
-  valid_from, valid_until, usage_limit, usage_count
+  id, code (unique, citext), discount_type (enum: percent/fixed), value (decimal 5,2),
+  valid_from, valid_until, usage_limit, usage_count (CHECK usage_count <= usage_limit),
+  lock_version
 
 orders
-  id, user_id (FK), shipping_address_id (FK), status (enum),
-  total_cents, coupon_id (FK, nullable), placed_at
+  id, customer_id (FK), status (enum: draft/placed/cancelled/out_for_delivery/delivered),
+  total_cents, coupon_id (FK, nullable), placed_at, lock_version
 
 order_items                         ← join table with data
   id, order_id (FK), product_variant_id (FK), shop_id (FK, denormalised),
   quantity (CHECK > 0), unit_price_cents (snapshot at purchase time)
 
 payments
-  id, order_id (FK), provider, status (enum), amount_cents, paid_at
+  id, order_id (FK), provider (enum: visa/master/banked/stripe),
+  status (enum: initiated/paid/rejected), amount_cents, paid_at
 
 reviews                             ← polymorphic
-  id, user_id (FK), reviewable_type, reviewable_id, rating (CHECK 1..5),
-  body, created_at
-  unique index: (user_id, reviewable_type, reviewable_id)
+  id, customer_id (FK), reviewable_type, reviewable_id, rating (CHECK 1..5), body
+  unique index: (reviewable_type, reviewable_id, customer_id)
 <- shop
 <- product_variant
 
 wishlist_items
-  id, user_id (FK), product_id (FK), unique (user_id, product_id)
+  id, customer_id (FK), product_variant_id (FK)
+  unique index: (customer_id, product_variant_id)
 
 follows
-  id, follower_id/user_id (FK → users), shop_id (FK)
+  id, customer_id (FK), shop_id (FK)
+  unique index: (customer_id, shop_id)
 
 
 A Multi-vendor Marketplace (like Etsy) is one of the best applications to practise with. In this domain, money, inventory, time-based data, hierarchies and polymorphism all come up naturally. So you can practise everything from easy queries up to window functions and CTEs.
@@ -66,58 +81,7 @@ Vendors create shops and sell products.
 Customers add products to a cart and place orders. One order can have items from several vendors.
 Products have variants (size, colour) and stock.
 There are reviews, coupons, wishlists and price history.
-DB Architecture
-users
-  id, email (unique, citext), name, role (enum: customer/vendor/admin),
-  created_at, deleted_at (soft delete)
 
-shops
-  id, user_id (FK, unique), name, slug (unique), status (enum), rating_cache
-
-categories                          ← self-referential tree
-  id, parent_id (FK → categories), name, slug, position
-
-products
-  id, shop_id (FK), category_id (FK), title, description,
-  status (enum: draft/active/archived), metadata (jsonb),
-  reviews_count (counter cache), published_at
-
-product_variants
-  id, product_id (FK), sku (unique), name, price_cents,
-  stock_quantity (CHECK >= 0), lock_version (optimistic locking)
-
-price_histories                     ← time-series
-  id, product_variant_id (FK), price_cents, changed_at
-
-addresses
-  id, user_id (FK), line1, city, postcode, country_code, is_default
-  partial unique index: (user_id) WHERE is_default = true
-
-orders
-  id, user_id (FK), shipping_address_id (FK), status (enum),
-  total_cents, coupon_id (FK, nullable), placed_at
-
-order_items                         ← join table with data
-  id, order_id (FK), product_variant_id (FK), shop_id (FK, denormalised),
-  quantity (CHECK > 0), unit_price_cents (snapshot at purchase time)
-
-payments
-  id, order_id (FK), provider, status (enum), amount_cents, paid_at
-
-coupons
-  id, code (unique), discount_type (enum: percent/fixed), value,
-  valid_from, valid_until, usage_limit, usage_count
-
-reviews                             ← polymorphic
-  id, user_id (FK), reviewable_type, reviewable_id, rating (CHECK 1..5),
-  body, created_at
-  unique index: (user_id, reviewable_type, reviewable_id)
-
-wishlist_items
-  id, user_id (FK), product_variant_id (FK), unique (user_id, product_id)
-
-follows                             ← self-referential many-to-many
-  id, follower_id (FK → users), shop_id (FK)
 ActiveRecord queries to practise (by difficulty)
 
 Level 1: Basics

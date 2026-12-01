@@ -9,7 +9,7 @@ Multi-vendor marketplace (Etsy-like) built as an ActiveRecord / PostgreSQL pract
 - `rails-api/` — Rails 8.1 API-only app (Ruby 4.0.1, PostgreSQL 15). All routes live under `/api/v1`.
 - `nuxt/` — Nuxt 4 frontend (Vuetify, vee-validate + zod) that talks to the Rails API.
 
-The root `README.md` holds the **target** DB design (users, shops, categories tree, products/variants, orders, reviews (polymorphic), coupons, price_histories, …) and the list of query/migration/spec exercises the project is meant to practise. All schema tables exist (migrations, models, factories, model specs), but only shops, products and categories have API controllers so far. Auth uses two separate Devise models, `Vendor` and `Customer`, not the README's `users` table. `rails-api/db/seeds.rb` seeds the categories.
+The root `README.md` documents the **current** DB schema (vendors, customers, shops, categories tree, products/variants, orders, reviews and addresses (both polymorphic), coupons, price_histories, …), matching `rails-api/db/schema.rb`, plus the list of query/migration/spec exercises the project is meant to practise. Keep the README's DB section in sync when migrations change the schema. All schema tables exist (migrations, models, factories, model specs), but only shops, products and categories have API controllers so far. Auth uses two separate Devise models, `Vendor` and `Customer`. `rails-api/db/seeds.rb` seeds the categories.
 
 ## Running (Docker)
 

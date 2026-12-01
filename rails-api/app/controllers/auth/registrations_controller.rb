@@ -20,7 +20,7 @@ class Auth::RegistrationsController < Devise::RegistrationsController
     else
       render json: {
         errors: "User couldn't be created successfully. #{resource.errors.full_messages.to_sentence}"
-      }, status: :unprocessable_entity
+      }, status: :unprocessable_content
     end
   end
 

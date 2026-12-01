@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# AI code review before every commit
+
+# Block files that look like secrets before anything is sent to Claude.
+SECRET_FILES=$(git diff --cached --name-only --diff-filter=ACMR |
+  grep -E '(^|/)\.env($|\.)|(^|/)master\.key$|(^|/)credentials(\..+)?\.(yml|json|key)(\.enc)?$|\.pem$')
+if [ -n "$SECRET_FILES" ]; then
+  echo "❌ These staged files look like secrets. Unstage them, or skip with: git commit --no-verify"
+  echo "$SECRET_FILES"
+  exit 1
+fi
+
+if ! command -v claude >/dev/null 2>&1; then
+  echo "⚠️  claude CLI not found — AI review skipped."
+  exit 0
+fi
+
+# Leave out lock files, generated files and exports: they are large and not worth reviewing.
+DIFF=$(git diff --cached --diff-filter=ACMR -- . \
+  ':(exclude)**/Gemfile.lock' \
+  ':(exclude)**/package-lock.json' \
+  ':(exclude)**/yarn.lock' \
+  ':(exclude)**/pnpm-lock.yaml' \
+  ':(exclude)**/db/schema.rb' \
+  ':(exclude)**/*.postman_collection.json')
+[ -z "$DIFF" ] && exit 0
+
+echo "🤖 Claude is reviewing staged changes..."
+
+REVIEW=$(echo "$DIFF" | claude -p "You are a strict senior reviewer for a Rails backend + Nuxt (Vue) frontend project.
+Review this staged git diff. Report only real problems: bugs, security issues, N+1 queries,
+missing authorization, missing tests, debug code (binding.pry, console.log), secrets.
+For each: file, line, problem, fix. Keep it short.
+The LAST line must be exactly 'VERDICT: PASS' or 'VERDICT: FAIL'.
+Use FAIL only for serious problems, not style.")
+
+if [ -z "$REVIEW" ]; then
+  echo "⚠️  Claude returned an empty review — commit allowed without AI review."
+  exit 0
+fi
+
+echo "$REVIEW"
+
+if echo "$REVIEW" | tail -n 1 | grep -q "VERDICT: FAIL"; then
+  echo ""
+  echo "❌ Commit blocked by Claude review. Fix the issues, or skip with: git commit --no-verify"
+  exit 1
+fi
+exit 0

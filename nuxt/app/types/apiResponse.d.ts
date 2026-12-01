@@ -17,7 +17,7 @@ export type Shop = {
   name: string;
   slug: string;
   status: "pending" | "active" | "disabled",
-  average_rating: number;
+  average_rating: string;
   reviews_count: number;
 };
 

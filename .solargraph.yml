@@ -1,0 +1,11 @@
+include:
+  - "rails-api/**/*.rb"
+exclude:
+  - "rails-api/vendor/**/*"
+  - "rails-api/tmp/**/*"
+  - "nuxt/**/*"
+require_paths:
+  - rails-api/spec
+  - rails-api/lib
+reporters:
+  - require_not_found

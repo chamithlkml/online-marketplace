@@ -4,13 +4,26 @@ export enum FlashMessageTypes {
   WARNING = 'warning',
   ERROR = 'error',
 };
+
+type FlashType = FlashMessageTypes.SUCCESS | FlashMessageTypes.INFO | FlashMessageTypes.WARNING | FlashMessageTypes.ERROR;
+
 export const useFlashMessage = () => {
-  type FlashType = FlashMessageTypes.SUCCESS | FlashMessageTypes.INFO | FlashMessageTypes.WARNING | FlashMessageTypes.ERROR;
-  const flashMessage = useState<string | undefined>('flash.message', () => undefined);
-  const flashType = useState<FlashType | undefined>('flash.type', () => undefined);
-  const flashVisible = useState<boolean>('flash.visible', () => false);
+
+  const getFlashMessageStatus = () => {
+    const flashMessage = useState<string | undefined>('flash.message', () => undefined);
+    const flashType = useState<FlashType | undefined>('flash.type', () => undefined);
+    const flashVisible = useState<boolean>('flash.visible', () => false);
+
+    return {
+      flashMessage,
+      flashType,
+      flashVisible,
+    }
+  }
 
   const showFlashMessage = (fMessage: string, fType: FlashType, timeoutInSeconds: number = 0) => {
+    const { flashMessage, flashType, flashVisible } = getFlashMessageStatus();
+
     flashMessage.value = fMessage;
     flashType.value = fType;
     flashVisible.value = true;
@@ -23,15 +36,15 @@ export const useFlashMessage = () => {
   };
 
   const clearFlashMessage = () => {
+    const { flashMessage, flashType, flashVisible } = getFlashMessageStatus();
+
     flashVisible.value = false;
     flashMessage.value = undefined;
     flashType.value = undefined;
   }
 
   return {
-    flashMessage,
-    flashType,
-    flashVisible,
+    getFlashMessageStatus,
     showFlashMessage,
     clearFlashMessage,
   }

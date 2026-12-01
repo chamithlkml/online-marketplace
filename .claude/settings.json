@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "agent",
+            "if": "Bash(git commit *)",
+            "timeout": 180,
+            "prompt": "A git commit is about to run. Review the staged changes with `git diff --cached`. This is a Rails backend + Nuxt frontend project. Check for: bugs, security issues (SQL injection, XSS, missing authorization, secrets in code), N+1 queries, missing RSpec or frontend tests, missing DB migrations, and console.log/binding.pry left in code. If there are serious problems, respond {\"ok\": false, \"reason\": \"<file:line - problem - fix>\"}. If only small style issues or no issues, respond {\"ok\": true}. $ARGUMENTS"
+          }
+        ]
+      }
+    ]
+  }
+}

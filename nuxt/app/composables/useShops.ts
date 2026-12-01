@@ -27,9 +27,21 @@ export const useShops = () => {
     return await callApi<Shop>(`/shops/${id}`, "GET");
   };
 
+  const updateShop = async(id: string, name: Shop["name"], status: Shop["status"] ): Promise<ApiResponse<Shop>> => {
+    const payload = {
+      shop: {
+        name,
+        status
+      }
+    };
+
+    return await callApi<Shop>(`/shops/${id}`, "PUT", {}, payload);
+  }
+
   return {
     createShop,
     getShops,
-    getShop
+    getShop,
+    updateShop,
   }
 };

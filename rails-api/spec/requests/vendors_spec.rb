@@ -14,15 +14,14 @@ RSpec.describe "POST /api/v1/vendors", type: :request do
       }
     }
   end
-  
+
   def build_params(overrides = {})
     valid_params.deep_merge(overrides)
   end
-  
+
   def sign_in_via_api
     post "/api/v1/vendors/sign_in", params: { vendor: { email: vendor.email, password: '1q2w3e4r5t' } }, as: :json
     expect(response).to have_http_status(:ok)
-
   end
 
   it "creates a vendor" do
@@ -41,14 +40,14 @@ RSpec.describe "POST /api/v1/vendors", type: :request do
     required_params = [ :first_name, :last_name, :email, :password ]
     required_params.each do |req_param|
       post "/api/v1/vendors", params: build_params({ vendor: { req_param => nil } }), as: :json
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(response.parsed_body[:errors]).to be_present
     end
   end
 
   it "returns an error message when password confirmation does not match" do
     post "/api/v1/vendors", params: build_params({ vendor: { password_confirmation: 'somethingelse' } }), as: :json
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response).to have_http_status(:unprocessable_content)
     expect(response.parsed_body[:errors]).to include("Password confirmation doesn't match")
   end
 

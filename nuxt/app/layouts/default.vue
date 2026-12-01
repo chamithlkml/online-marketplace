@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AppHeader from '~/components/common/customer/AppHeader.vue';
+import AppHeader from '~/components/common/customers/AppHeader.vue';
 import FlashMessage from '~/components/common/FlashMessage.vue';
 </script>
 

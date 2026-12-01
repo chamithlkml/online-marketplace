@@ -9,7 +9,13 @@ class ApplicationController < ActionController::API
   after_action :verify_pundit_authorization, unless: :devise_controller?
   respond_to :json
 
-  private def verify_pundit_authorization
+  def pundit_user
+    current_vendor || current_customer
+  end
+
+  private
+
+  def verify_pundit_authorization
     if action_name == "index"
       verify_policy_scoped
     else

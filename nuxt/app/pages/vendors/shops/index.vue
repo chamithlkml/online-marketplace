@@ -2,19 +2,26 @@
 <div>
   <div class="text-title-large">Shops</div>
   <v-btn class="my-4" to="/vendors/shops/new">Create a new Shop</v-btn>
-  <v-form class="d-flex ga-2 align-center" data-testid="shop-search-form" @submit.prevent="submitSearch">
-    <v-text-field
-      v-model="searchInput"
-      label="Search by name"
-      prepend-inner-icon="mdi-magnify"
-      density="compact"
-      clearable
-      hide-details
-      data-testid="shop-search-input"
-      @click:clear="onClearSearch"
-    />
-    <v-btn type="submit" data-testid="shop-search-button">Search</v-btn>
-  </v-form>
+  <v-container>
+    <v-row>
+      <v-col cols="12" sm="8" />
+      <v-col cols="12" sm="4">
+        <v-form class="d-flex ga-2 align-center" data-testid="shop-search-form" @submit.prevent="submitSearch">
+          <v-text-field
+            v-model="searchInput"
+            label="Search by name"
+            prepend-inner-icon="mdi-magnify"
+            density="compact"
+            clearable
+            hide-details
+            data-testid="shop-search-input"
+            @click:clear="onClearSearch"
+          />
+          <v-btn type="submit" data-testid="shop-search-button">Search</v-btn>
+        </v-form>
+      </v-col>
+    </v-row>
+  </v-container>
   <div class="mt-4">
     <v-data-table-server
       v-model:items-per-page="itemsPerPage"

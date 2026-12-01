@@ -3,6 +3,7 @@ import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime';
 import { getQuery, setResponseStatus } from 'h3';
 import useBaseUrl from '~/composables/useBaseUrl';
 import { useFlashMessage } from '~/composables/useFlashMessage';
+import ShopsIndexPage from '~/pages/vendors/shops/index.vue';
 import type { Shop } from '~/types/apiResponse';
 
 const shops = [
@@ -41,11 +42,9 @@ describe('vendors/shops index page', () => {
     });
   });
 
-  // Imported lazily: app/utils/misc.ts calls useFlashMessage() at module load,
-  // which needs the Nuxt app to exist first.
   let mounted: { unmount: () => void } | undefined;
   const mountPage = async () => {
-    const wrapper = await mountSuspended((await import('~/pages/vendors/shops/index.vue')).default);
+    const wrapper = await mountSuspended(ShopsIndexPage);
     mounted = wrapper;
     return wrapper;
   };

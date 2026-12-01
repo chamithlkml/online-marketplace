@@ -1,18 +1,18 @@
 import { useFlashMessage, FlashMessageTypes } from "~/composables/useFlashMessage";
 import type { ApiError } from "~/types/apiResponse";
 
-const { showFlashMessage } = useFlashMessage();
-
+// useFlashMessage() uses useState, which needs the Nuxt instance, so it is
+// called inside each helper instead of once at module load.
 export const showErrorMessage = (message: string)=> {
-  showFlashMessage(message, FlashMessageTypes.ERROR);
+  useFlashMessage().showFlashMessage(message, FlashMessageTypes.ERROR);
 }
 
 export const showSuccessMessage = (message: string)=> {
-  showFlashMessage(message, FlashMessageTypes.SUCCESS, 10);
+  useFlashMessage().showFlashMessage(message, FlashMessageTypes.SUCCESS, 10);
 }
 
 export const showWarningMessage = (message: string)=> {
-  showFlashMessage(message, FlashMessageTypes.WARNING, 10);
+  useFlashMessage().showFlashMessage(message, FlashMessageTypes.WARNING, 10);
 }
 
 export const showErrorAndRedirect = async(message: string, path: string) => {

@@ -2,7 +2,7 @@ class CategoriesController < ApplicationController
   before_action :authenticate_vendor_or_customer!
 
   def index
-    @q = policy_scope(Category).includes(:category).ransack(params[:q], auth_object: set_ransack_auth_object)
+    @q = policy_scope(Category).ransack(params[:q], auth_object: set_ransack_auth_object)
     @pagy, @categories = pagy(:offset, @q.result)
 
     render json: {
@@ -21,9 +21,7 @@ class CategoriesController < ApplicationController
   private
 
   def authenticate_vendor_or_customer!
-    return if vendor_signed_in? || customer_signed_in?
-
-    render json: { errors: [ "You need to sign in or sign up before continuing." ] }, status: :unauthorized
+    raise UnauthenticatedError unless vendor_signed_in? || customer_signed_in?
   end
 
   def set_ransack_auth_object

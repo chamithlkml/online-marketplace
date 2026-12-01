@@ -39,6 +39,12 @@ RSpec.describe "Categories API", type: :request do
         get "/api/v1/categories", as: :json
         expect(names).to contain_exactly("Clothing", "Shirts")
       end
+
+      it "returns 400 for an invalid page limit" do
+        get "/api/v1/categories", params: { page: { limit: -1 } }
+        expect(response).to have_http_status(:bad_request)
+        expect(response.parsed_body[:errors]).to be_present
+      end
     end
 
     context "as a customer" do
@@ -60,7 +66,7 @@ RSpec.describe "Categories API", type: :request do
     it "returns 401 when nobody is signed in" do
       get "/api/v1/categories", as: :json
       expect(response).to have_http_status(:unauthorized)
-      expect(response.parsed_body[:errors]).to be_present
+      expect(response.parsed_body[:errors]).to eq([ "You need to sign in or sign up before continuing." ])
     end
   end
 

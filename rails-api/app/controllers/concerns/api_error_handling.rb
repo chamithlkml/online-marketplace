@@ -14,6 +14,16 @@ module ApiErrorHandling
       render json: { errors: [ e.message ] }, status: :bad_request
     end
 
+    rescue_from UnauthenticatedError do |e|
+      render json: { errors: [ e.message ] }, status: :unauthorized
+    end
+
+    # Bad pagination input such as ?page[limit]=-1. Pagy::OptionError is an ArgumentError,
+    # which is deliberately not rescued globally, so map only Pagy's own error here.
+    rescue_from Pagy::OptionError do |e|
+      render json: { errors: [ e.message ] }, status: :bad_request
+    end
+
     rescue_from Pundit::NotAuthorizedError do
       render json: { errors: [ "You are not authorized to perform this action." ] }, status: :forbidden
     end

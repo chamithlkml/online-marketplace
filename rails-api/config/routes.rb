@@ -15,7 +15,7 @@ Rails.application.routes.draw do
         resources :product_variants, only: [ :create, :index, :show, :update, :destroy ]
       end
     end
-    resources :categories, only: [ :index, :show ]
+    resources :categories, only: [ :index ]
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

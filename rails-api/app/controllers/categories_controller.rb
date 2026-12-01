@@ -1,8 +1,7 @@
 class CategoriesController < VendorApplicationController
   def index
-    @q = Category.includes(:category).ransack(params[:q], auth_object: set_ransack_auth_object)
+    @q = policy_scope(Category).includes(:category).ransack(params[:q], auth_object: set_ransack_auth_object)
     @pagy, @categories = pagy(:offset, @q.result)
-    authorize @categories
 
     render json: {
       pagy: pagy_hash(@pagy),

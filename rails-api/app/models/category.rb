@@ -9,19 +9,19 @@ class Category < ApplicationRecord
   has_many :products
 
   def self.ransackable_attributes(auth_object = nil)
-    return [] unless [ :vendor, :customer ].include?(auth_object)
+    return [] unless vendor_or_customer?(auth_object)
 
-    %w[name slug status position] + _ransackers.keys
+    %w[id name slug position] + _ransackers.keys
   end
 
   def self.ransackable_associations(auth_object = nil)
-    return [] unless [ :vendor, :customer ].include?(auth_object)
+    return [] unless vendor_or_customer?(auth_object)
 
-    %w[category, sub_categories]
+    %w[category sub_categories]
   end
 
   def self.ransortable_attributes(auth_object = nil)
-    return [] unless [ :vendor, :customer ].include?(auth_object)
+    return [] unless vendor_or_customer?(auth_object)
 
     ransackable_attributes(auth_object)
   end

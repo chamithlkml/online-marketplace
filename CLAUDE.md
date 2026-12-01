@@ -9,7 +9,7 @@ Multi-vendor marketplace (Etsy-like) built as an ActiveRecord / PostgreSQL pract
 - `rails-api/` — Rails 8.1 API-only app (Ruby 4.0.1, PostgreSQL 15). All routes live under `/api/v1`.
 - `nuxt/` — Nuxt 4 frontend (Vuetify, vee-validate + zod) that talks to the Rails API.
 
-The root `README.md` documents the **current** DB schema (vendors, customers, shops, categories tree, products/variants, orders, reviews and addresses (both polymorphic), coupons, price_histories, …), matching `rails-api/db/schema.rb`, plus the list of query/migration/spec exercises the project is meant to practise. Keep the README's DB section in sync when migrations change the schema. All schema tables exist (migrations, models, factories, model specs), but only shops, products and categories have API controllers so far. Auth uses two separate Devise models, `Vendor` and `Customer`. `rails-api/db/seeds.rb` seeds the categories.
+The root `README.md` documents the **current** DB schema (vendors, customers, shops, categories tree, products/variants, orders, reviews and addresses (both polymorphic), coupons, price_histories, …), matching `rails-api/db/schema.rb`, plus the list of query/migration/spec exercises the project is meant to practise. Keep the README's DB section in sync when migrations change the schema. All schema tables exist (migrations, models, factories, model specs), but only shops, products, product_variants and categories have API controllers so far. Auth uses two separate Devise models, `Vendor` and `Customer`. `rails-api/db/seeds.rb` seeds the categories.
 
 ## Running (Docker)
 
@@ -49,11 +49,11 @@ docker exec nuxt npx eslint .
 
 ### Rails conventions
 
-- `ApplicationController` runs Pundit `verify_authorized` on every non-Devise action, so every action must call `authorize`. Controllers inherit from `VendorApplicationController` or `CustomerApplicationController`, which handle `authenticate_<role>!` and set `pundit_user`.
-- Routes are nested `shallow: true` (shops → products → product_variants). The `product_variants` routes are declared but have no controller yet. Scope lookups through the current vendor (`current_vendor.shops.find`, `current_vendor.products.find`).
+- `ApplicationController` runs a Pundit check on every non-Devise action: `index` must call `policy_scope` (`verify_policy_scoped`), every other action must call `authorize` (`verify_authorized`). Controllers inherit from `VendorApplicationController` or `CustomerApplicationController`, which handle `authenticate_<role>!` and set `pundit_user`.
+- Routes are nested `shallow: true` (shops → products → product_variants). Scope lookups through the current vendor (`current_vendor.shops.find`, `current_vendor.products.find`, `current_vendor.product_variants.find`), so another vendor's record returns 404, not 403. Use the `add-api-endpoint` skill (`.claude/skills/`) to add a new endpoint.
 - Errors are rendered by `ApiErrorHandling` as `{ errors: [...] }` (422 / 404 / 400 / 403). Raise (`save!`, `find`) rather than rendering errors by hand.
 - Serialization uses Alba resources in `app/resources/` (`ShopResource.new(record).serialize`) — never render models directly.
-- List endpoints: Ransack with per-model allowlists (`ransackable_attributes`/`associations` gated on `auth_object` using the `RansackAuthenticable` helpers `vendor?` / `customer?` / `vendor_or_customer?`) + Pagy offset pagination; response shape `{ pagy: pagy_hash(@pagy), data: [...] }` (`RansackDataHandler`, Pagy defaults in `config/initializers/ransack.rb`).
+- List endpoints: Ransack with per-model allowlists (`ransackable_attributes`/`associations` gated on `auth_object` using the `RansackAuthenticable` helpers `vendor?` / `customer?` / `vendor_or_customer?`) + Pagy offset pagination; response shape `{ pagy: pagy_hash(@pagy), data: [...] }` (`RansackDataHandler`, Pagy defaults in `config/initializers/pagy.rb`). Pagy runs in `jsonapi` mode, so clients paginate with `?page[page]=2&page[limit]=20`.
 - `ApplicationRecord` is `acts_as_paranoid` (soft delete via `deleted_at`) for all models. Shop slugs come from the `slug` gem.
 - Request specs sign in with Devise `sign_in` (IntegrationHelpers); factories in `spec/factories/`.
 

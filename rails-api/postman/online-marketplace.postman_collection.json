@@ -1,0 +1,884 @@
+{
+  "info": {
+    "_postman_id": "303986ec-a1db-4f1f-bb16-1138acafeaf2",
+    "name": "online-marketplace",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "6422419"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "vendor",
+          "item": [
+            {
+              "name": "Create Vendor",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"vendor\": {\n        \"first_name\": \"Test\",\n        \"last_name\": \"One\",\n        \"email\": \"test78@example.com\",\n        \"password\": \"1q2w3e4r\"\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/vendors",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "vendors"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Sign In Vendor",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"vendor\": {\n        \"email\": \"chamith.vendor@mail.com\",\n        \"password\": \"1q2w3e4r\"\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/vendors/sign_in",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "vendors",
+                    "sign_in"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET Vendor",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/vendors/me",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "vendors",
+                    "me"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "SignOut Vendor",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/vendors/sign_out",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "vendors",
+                    "sign_out"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "customer",
+          "item": [
+            {
+              "name": "Create Customer",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"customer\": {\n        \"first_name\": \"Test\",\n        \"last_name\": \"One\",\n        \"email\": \"test78@example.com\",\n        \"password\": \"1q2w3e4r\"\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/customers",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "customers"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Sign In Customer",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"customer\": {\n        \"email\": \"test78@example.com\",\n        \"password\": \"1q2w3e4r\"\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/customers/sign_in",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "customers",
+                    "sign_in"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET Customer",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/customers/me",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "customers",
+                    "me"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "SignOut Customer",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/customers/sign_out",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "customers",
+                    "sign_out"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vendor",
+      "item": [
+        {
+          "name": "shops",
+          "item": [
+            {
+              "name": "Show Shop",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/shops/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "shops",
+                    "2"
+                  ],
+                  "query": [
+                    {
+                      "key": "q[name_i_cont]",
+                      "value": "shop 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[status_eq]",
+                      "value": "pending",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[s][]",
+                      "value": "name asc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[s][]",
+                      "value": "status asc",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Shop",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/shops/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "shops",
+                    "2"
+                  ],
+                  "query": [
+                    {
+                      "key": "q[name_i_cont]",
+                      "value": "shop 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[status_eq]",
+                      "value": "pending",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[s][]",
+                      "value": "name asc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[s][]",
+                      "value": "status asc",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Shop",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"shop\": {\n        \"name\": \"Blah blah22\"\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/shops",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "shops"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Shop",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"shop\": {\n        \"name\": \"Apple2\",\n        \"status\": \"sddd\"\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/shops/25",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "shops",
+                    "25"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Shops",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/shops?page[page]=2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "shops"
+                  ],
+                  "query": [
+                    {
+                      "key": "q[name_i_cont]",
+                      "value": "shop 1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[status_eq]",
+                      "value": "pending",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page[page]",
+                      "value": "2"
+                    },
+                    {
+                      "key": "q[s][]",
+                      "value": "name asc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[s][]",
+                      "value": "status asc",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "categories",
+          "item": [
+            {
+              "name": "GET Categories",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "products",
+          "item": [
+            {
+              "name": "Create Product",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"product\": {\n        \"category_id\": 1,\n        \"title\": \"Bangdo\"\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/shops/23/products",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "shops",
+                    "23",
+                    "products"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Product",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"product\": {\n        \"category_id\": 2,\n        \"title\": \"Suger updated3\",\n        \"description\": \"Sweet3\",\n        \"status\": \"active\"\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/products/6",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Products",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/shops/25/products",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "shops",
+                    "25",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "q[title_i_cont]",
+                      "value": "ban",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[s]",
+                      "value": "[title desc, status asc, description asc, status desc, published_at desc, shop asc, product_variant asc]",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[description_i_cont]",
+                      "value": "test",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[s]",
+                      "value": "id desc",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Product",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "q[title_i_cont]",
+                      "value": "ban",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[s]",
+                      "value": "[title desc, status asc, description asc, status desc, published_at desc, shop asc, product_variant asc]",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[description_i_cont]",
+                      "value": "test",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[s]",
+                      "value": "id desc",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/products/6",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Product",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/products/6",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "6"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "product_variants",
+          "item": [
+            {
+              "name": "Create Product Variant",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"product_variant\": {\n        \"sku\": \"PROD003\",\n        \"name\": \"Sunlight2\",\n        \"price_cents\": 10000,\n        \"stock_quantity\": 200\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/products/2/product_variants",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "2",
+                    "product_variants"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Product Variant",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"product_variant\": {\n        \"sku\": \"PROD004\",\n        \"name\": \"Sunlight2\",\n        \"price_cents\": 20000,\n        \"stock_quantity\": 250\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/product_variants/4",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product_variants",
+                    "4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Product Variant",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/product_variants/4",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product_variants",
+                    "4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Product Variants",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/products/2/product_variants?q[name_i_cont]=sun",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "products",
+                    "2",
+                    "product_variants"
+                  ],
+                  "query": [
+                    {
+                      "key": "q[name_i_cont]",
+                      "value": "sun"
+                    },
+                    {
+                      "key": "q[s]",
+                      "value": "[title desc, status asc, description asc, status desc, published_at desc, shop asc, product_variant asc]",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[description_i_cont]",
+                      "value": "test",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q[s]",
+                      "value": "id desc",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

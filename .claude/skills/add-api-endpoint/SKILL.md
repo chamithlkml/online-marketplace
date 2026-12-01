@@ -24,7 +24,7 @@ Argument: the model name (e.g. `ProductVariant`). Ask which role(s) can use each
      is empty) + Pagy via `RansackDataHandler`, response `{ pagy:, data: }`.
 4. **Policy** in `rails-api/app/policies/`, inheriting `ApplicationPolicy`.
 5. **Resource** in `rails-api/app/resources/<Model>Resource`. Never render models directly.
-6. **Ransack allowlist** on the model: `ransackable_attributes` / `ransackable_associations`,
+6. **Ransack allowlist** on the model: `ransackable_attributes` / `ransackable_associations` / `ransortable_attributes`,
    gated with `vendor?` / `customer?` / `vendor_or_customer?`.
 7. **Request spec** in `rails-api/spec/requests/`, covering: success, 401 (signed out),
    404 (other user's record, and a record that does not exist), 422 (invalid params),

@@ -15,7 +15,7 @@ class ProductVariant < ApplicationRecord
   def self.ransackable_attributes(auth_object = nil)
     return [] unless vendor_or_customer?(auth_object)
 
-    %w[sku name price_cents stock_quantity reviews_count] + _ransackers.keys
+    %w[id sku name price_cents stock_quantity reviews_count created_at] + _ransackers.keys
   end
 
   def self.ransackable_associations(auth_object = nil)

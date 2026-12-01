@@ -1,4 +1,4 @@
-module RansackAuthenticable
+module RansackAuthenticatable
   extend ActiveSupport::Concern
 
   class_methods do

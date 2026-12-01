@@ -2,7 +2,7 @@ class ProductsController < VendorApplicationController
   def create
     @shop = current_vendor.shops.find(params.expect(:shop_id))
     @product = @shop.products.build(product_params)
-    authorize @shop
+    authorize @product
     @product.save!
 
     render json: ProductResource.new(@product).serialize, status: :created
@@ -31,7 +31,7 @@ class ProductsController < VendorApplicationController
 
   def update
     @product = current_vendor.products.find(params.expect(:id))
-    authorize @product, :show?
+    authorize @product
 
     @product.update!(product_update_params)
 
@@ -40,7 +40,7 @@ class ProductsController < VendorApplicationController
 
   def destroy
     @product = current_vendor.products.find(params.expect(:id))
-    authorize @product, :show?
+    authorize @product
 
     @product.destroy!
 

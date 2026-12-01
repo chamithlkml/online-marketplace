@@ -3,7 +3,7 @@ class Product < ApplicationRecord
   validates :title, uniqueness: { scope: :shop_id, case_sensitive: false }
   before_save :set_published_at, if: -> { will_save_change_to_status?(to: "active") }
 
-  enum :status, { draft: 0, active: 1, archived: 2 }
+  enum :status, { draft: 0, active: 1, archived: 2 }, validate: true
   scope :published_since, ->(date) { active.where("published_at >= ?", date) }
 
   belongs_to :shop

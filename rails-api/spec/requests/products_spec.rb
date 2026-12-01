@@ -32,6 +32,12 @@ RSpec.describe "Products API", type: :request do
     expect(response.parsed_body[:errors]).to include("Category must exist")
   end
 
+  it 'returns 422 (not 404) when category_id does not exist' do
+    post "/api/v1/shops/#{shop.id}/products", params: build_params({ product: { category_id: 0 } }), as: :json
+    expect(response).to have_http_status(422)
+    expect(response.parsed_body[:errors]).to include("Category must exist")
+  end
+
   it 'returns an error message when title is absent' do
     post "/api/v1/shops/#{shop.id}/products", params: build_params({ product: { title: nil } }), as: :json
     expect(response).to have_http_status(422)
@@ -86,7 +92,7 @@ RSpec.describe "Products API", type: :request do
     product = create(:product, shop: shop, category: category)
     put "/api/v1/products/#{product.id}", params: { product: { status: 'modified' } }, as: :json
     expect(response).to have_http_status(422)
-    expect(response.parsed_body[:errors]).to be_present
+    expect(response.parsed_body[:errors]).to include('Status is not included in the list')
   end
 
   it 'destroys the product using DELETE /api/v1/products/{id}' do

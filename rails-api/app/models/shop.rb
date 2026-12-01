@@ -2,7 +2,7 @@ class Shop < ApplicationRecord
   validates :name, presence: true
   validates :name, :slug, uniqueness: true
 
-  enum :status, { pending: 0, active: 1, disabled: 2 }
+  enum :status, { pending: 0, active: 1, disabled: 2 }, validate: true
 
   slug :name
 

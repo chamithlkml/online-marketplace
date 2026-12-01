@@ -30,9 +30,5 @@ module ApiErrorHandling
     rescue_from ActiveRecord::RecordNotDestroyed do |e|
       render json: { errors: e.record.errors.full_messages || [ e.message ] }, status: :unprocessable_content
     end
-
-    rescue_from ArgumentError do |e|
-      render json: { errors: [ e.message ] }, status: :unprocessable_content
-    end
   end
 end

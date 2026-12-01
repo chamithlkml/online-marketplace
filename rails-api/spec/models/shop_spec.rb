@@ -51,8 +51,10 @@ RSpec.describe Shop, type: :model do
       expect(Shop.active).to include(active_shop)
     end
 
-    it 'raises ArgumentError for unknown status' do
-      expect { build_shop(status: :archived) }.to raise_error(ArgumentError)
+    it 'is invalid with an unknown status' do
+      shop = build_shop(status: :archived)
+      expect(shop).not_to be_valid
+      expect(shop.errors[:status]).to include('is not included in the list')
     end
   end
 

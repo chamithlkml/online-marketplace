@@ -67,6 +67,14 @@ RSpec.describe "POST /api/v1/shops", type: :request do
     expect(response.parsed_body[:status]).to eq('active')
   end
 
+  it "returns 422 when updating with an unknown status" do
+    shop = create(:shop, vendor: vendor)
+    put "/api/v1/shops/#{shop.id}", params: { shop: { status: 'bogus' } }, as: :json
+    expect(response).to have_http_status(422)
+    expect(response.parsed_body[:errors]).to include('Status is not included in the list')
+    expect(shop.reload.status).to eq('pending')
+  end
+
   it "destroys the shop by id" do
     shop = create(:shop, vendor: vendor)
 

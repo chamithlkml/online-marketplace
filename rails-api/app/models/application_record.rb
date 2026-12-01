@@ -1,5 +1,5 @@
 class ApplicationRecord < ActiveRecord::Base
-  include RansackAuthenticable
+  include RansackAuthenticatable
 
   primary_abstract_class
   acts_as_paranoid

@@ -13,10 +13,24 @@ class ProductPolicy < ApplicationPolicy
   end
 
   def create?
-    record.shop.vendor == user
+    owner?
   end
 
   def show?
-    record.shop.vendor == user
+    owner?
+  end
+
+  def update?
+    owner?
+  end
+
+  def destroy?
+    owner?
+  end
+
+  private
+
+  def owner?
+    record.shop.vendor_id == user.id
   end
 end

@@ -42,8 +42,10 @@ RSpec.describe Product, type: :model do
       expect(Product.active).to include(product)
     end
 
-    it 'raises ArgumentError for an unknown status' do
-      expect { build_product(status: :modified) }.to raise_error(ArgumentError)
+    it 'is invalid with an unknown status' do
+      product = build_product(status: :modified)
+      expect(product).not_to be_valid
+      expect(product.errors[:status]).to include('is not included in the list')
     end
   end
 

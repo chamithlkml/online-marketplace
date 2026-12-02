@@ -68,7 +68,7 @@ const cancel = () => {
   />
   <div class="d-flex ga-6">
     <v-btn type="submit" :loading="formDisabled" data-testid="create-product-submit">Submit</v-btn>
-    <v-btn data-testid="create-product-cancel" @click="cancel">Cancel</v-btn>
+    <v-btn :disabled="formDisabled" data-testid="create-product-cancel" @click="cancel">Cancel</v-btn>
   </div>
 </v-form>
 </template>

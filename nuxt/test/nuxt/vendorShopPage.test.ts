@@ -17,6 +17,7 @@ const categories = [
 
 let createBody: unknown;
 let createStatus = 201;
+let categoriesStatus = 200;
 
 describe('vendors/shops/[id] page', () => {
   let mounted: { unmount: () => void } | undefined;
@@ -24,13 +25,19 @@ describe('vendors/shops/[id] page', () => {
   beforeEach(() => {
     createBody = undefined;
     createStatus = 201;
+    categoriesStatus = 200;
     useFlashMessage().clearFlashMessage();
 
     const { baseUrl } = useBaseUrl();
     registerEndpoint(`${baseUrl.value}/shops/1`, { method: 'GET', handler: () => shop });
     registerEndpoint(`${baseUrl.value}/categories`, {
       method: 'GET',
-      handler: () => ({ pagy: { page: 1, last: 1, count: 2 }, data: categories }),
+      handler: (event) => {
+        setResponseStatus(event, categoriesStatus);
+        return categoriesStatus === 200
+          ? { pagy: { page: 1, last: 1, count: 2 }, data: categories }
+          : { errors: ['Could not load categories'] };
+      },
     });
     registerEndpoint(`${baseUrl.value}/shops/1/products`, {
       method: 'POST',
@@ -114,7 +121,23 @@ describe('vendors/shops/[id] page', () => {
       expect(flashMessage.value).toBe('Title has already been taken');
     });
     expect(wrapper.find('[data-testid="create-product-form"]').exists()).toBe(true);
-    expect(wrapper.find('[data-testid="create-product-submit"]').attributes('disabled')).toBeUndefined();
+    await vi.waitFor(() => {
+      expect(wrapper.find('[data-testid="product-title-input"] input').attributes('disabled')).toBeUndefined();
+      expect(wrapper.find('[data-testid="create-product-submit"]').classes()).not.toContain('v-btn--loading');
+    });
+  });
+
+  test('a failed GET /categories shows an error flash and stops the loading state', async() => {
+    categoriesStatus = 500;
+    const wrapper = await mountPage();
+    await wrapper.find('[data-testid="create-product-button"]').trigger('click');
+
+    const { flashMessage, flashType } = useFlashMessage().getFlashMessageStatus();
+    await vi.waitFor(() => {
+      expect(flashType.value).toBe('error');
+      expect(flashMessage.value).toBe('Could not load categories');
+      expect(wrapper.findComponent(VSelect).props('loading')).toBe(false);
+    });
   });
 
   test('Cancel closes the form', async() => {

@@ -59,6 +59,12 @@ describe('CreateProduct', () => {
     });
   });
 
+  test('Cancel is disabled while the product is being saved', async() => {
+    const wrapper = await mountSuspended(CreateProduct, { props: { categories, formDisabled: true } });
+
+    expect(wrapper.find('[data-testid="create-product-cancel"]').attributes('disabled')).toBeDefined();
+  });
+
   test('emits cancel when Cancel is clicked', async() => {
     const wrapper = await mountForm();
 

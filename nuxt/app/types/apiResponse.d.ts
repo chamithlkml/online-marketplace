@@ -21,6 +21,25 @@ export type Shop = {
   reviews_count: number;
 };
 
+export type Category = {
+  id: number;
+  category_id: number | null;   // parent category, null for a top-level one
+  name: string;
+  slug: string;
+  position: number | null;
+};
+
+export type Product = {
+  id: number;
+  category_id: number;
+  shop_id: number;
+  title: string;
+  description: string | null;
+  status: "draft" | "active" | "archived";
+  category_name: string;
+  shop_name: string;
+};
+
 export type AuthorizationErrorResponse = {
   error: string;
 };

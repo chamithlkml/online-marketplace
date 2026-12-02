@@ -133,7 +133,7 @@ describe('vendors/shops index page', () => {
     await wrapper.find('[data-testid="shop-search-input"] input').setValue('cof');
     await wrapper.find('[data-testid="shop-search-form"]').trigger('submit');
 
-    const { flashMessage, flashType } = useFlashMessage();
+    const { flashMessage, flashType } = useFlashMessage().getFlashMessageStatus();
     await vi.waitFor(() => {
       expect(flashType.value).toBe('error');
       expect(flashMessage.value).toBe('Something went wrong');

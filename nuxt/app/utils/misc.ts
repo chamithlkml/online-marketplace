@@ -22,6 +22,8 @@ export const showErrorAndRedirect = async(message: string, path: string) => {
 }
 
 export const showApiError = (error: ApiError) => {
+  // useApi already redirected to a sign-in page that shows its own warning; don't overwrite it.
+  if (error.redirected) return;
   function getStringMessage(message: string | string[]){
     return Array.isArray(message) ? message.join(',') : message;
   }

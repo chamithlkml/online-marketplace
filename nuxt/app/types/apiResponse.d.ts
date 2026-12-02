@@ -37,10 +37,17 @@ export type SerializableObject = Record<string, SerializableValue | Serializable
 
 export type RequestMethod = "GET" | "HEAD" | "PATCH" | "POST" | "PUT" | "DELETE";
 
+export type CallApiOptions = {
+  // When true (default), a 401 sends the user to the sign-in page of the current app area.
+  // Set false for calls where 401 is an expected answer (current user lookup, sign in/up/out).
+  redirectOnUnauthorized?: boolean;
+};
+
 export type ApiError = {
   status?: number;          // undefined on network errors (no response)
   data?: ErrorResponse;     // error body returned by the API, e.g. { errors: "..." }
   message: string;
+  redirected?: boolean;     // true when useApi already sent the user to a sign-in page (401)
 };
 
 export type ApiResponse<T> = {

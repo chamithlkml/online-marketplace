@@ -1,6 +1,6 @@
 import { describe, test, expect, vi } from 'vitest';
 import { mountSuspended } from '@nuxt/test-utils/runtime';
-import { VSelect } from 'vuetify/components';
+import { VAutocomplete } from 'vuetify/components';
 import CreateProduct from '~/components/common/vendors/products/CreateProduct.vue';
 import type { Category } from '~/types/apiResponse';
 
@@ -22,13 +22,30 @@ describe('CreateProduct', () => {
     expect(wrapper.findAll('.v-input')).toHaveLength(3);
   });
 
-  test('fills the category select from the categories prop', async() => {
+  test('fills the category autocomplete from the categories prop', async() => {
     const wrapper = await mountForm();
 
-    const select = wrapper.findComponent(VSelect);
-    expect(select.props('items')).toEqual(categories);
-    expect(select.props('itemTitle')).toBe('name');
-    expect(select.props('itemValue')).toBe('id');
+    const autocomplete = wrapper.findComponent(VAutocomplete);
+    expect(autocomplete.props('items')).toEqual(categories);
+    expect(autocomplete.props('itemTitle')).toBe('name');
+    expect(autocomplete.props('itemValue')).toBe('id');
+  });
+
+  test('typing in the category field filters the options', async() => {
+    // The test DOM has no visualViewport, which Vuetify's overlay reads when the menu opens.
+    vi.stubGlobal('visualViewport', new EventTarget());
+    const wrapper = await mountForm();
+    const input = wrapper.find('[data-testid="product-category-autocomplete"] input');
+
+    await input.trigger('focus');
+    await input.setValue('toy');
+
+    await vi.waitFor(() => {
+      const options = [...document.querySelectorAll('.v-overlay .v-list-item-title')].map(o => o.textContent);
+      expect(options).toEqual(['Toys']);
+    });
+    wrapper.unmount();
+    vi.unstubAllGlobals();
   });
 
   test('shows required messages for an empty form and does not emit submit', async() => {
@@ -46,7 +63,7 @@ describe('CreateProduct', () => {
   test('emits submit with the values and disables the form', async() => {
     const wrapper = await mountForm();
 
-    await wrapper.findComponent(VSelect).setValue(2);
+    await wrapper.findComponent(VAutocomplete).setValue(2);
     await wrapper.find('[data-testid="product-title-input"] input').setValue('Robot');
     await wrapper.find('[data-testid="product-description-input"] textarea').setValue('A toy robot');
     await wrapper.find('form').trigger('submit');

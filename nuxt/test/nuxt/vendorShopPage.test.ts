@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime';
 import { readBody, setResponseStatus } from 'h3';
-import { VSelect } from 'vuetify/components';
+import { VAutocomplete } from 'vuetify/components';
 import useBaseUrl from '~/composables/useBaseUrl';
 import { useFlashMessage } from '~/composables/useFlashMessage';
 import ShopPage from '~/pages/vendors/shops/[id]/index.vue';
@@ -66,11 +66,11 @@ describe('vendors/shops/[id] page', () => {
 
   const openForm = async(wrapper: Awaited<ReturnType<typeof mountPage>>) => {
     await wrapper.find('[data-testid="create-product-button"]').trigger('click');
-    await vi.waitFor(() => expect(wrapper.findComponent(VSelect).props('items')).toEqual(categories));
+    await vi.waitFor(() => expect(wrapper.findComponent(VAutocomplete).props('items')).toEqual(categories));
   };
 
   const fillAndSubmit = async(wrapper: Awaited<ReturnType<typeof mountPage>>) => {
-    await wrapper.findComponent(VSelect).setValue(2);
+    await wrapper.findComponent(VAutocomplete).setValue(2);
     await wrapper.find('[data-testid="product-title-input"] input').setValue('Robot');
     await wrapper.find('form').trigger('submit');
   };
@@ -136,7 +136,7 @@ describe('vendors/shops/[id] page', () => {
     await vi.waitFor(() => {
       expect(flashType.value).toBe('error');
       expect(flashMessage.value).toBe('Could not load categories');
-      expect(wrapper.findComponent(VSelect).props('loading')).toBe(false);
+      expect(wrapper.findComponent(VAutocomplete).props('loading')).toBe(false);
     });
   });
 

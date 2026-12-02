@@ -43,7 +43,7 @@ const cancel = () => {
 
 <template>
 <v-form class="v-container" :disabled="formDisabled" data-testid="create-product-form" @submit.prevent="submit">
-  <v-select
+  <v-autocomplete
     v-model="categoryId.value.value"
     :error-messages="categoryId.errorMessage.value"
     :items="categories"
@@ -51,7 +51,7 @@ const cancel = () => {
     item-title="name"
     item-value="id"
     label="Category"
-    data-testid="product-category-select"
+    data-testid="product-category-autocomplete"
   />
   <v-text-field
     v-model="title.value.value"

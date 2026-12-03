@@ -1,4 +1,4 @@
-import type { Shop } from '~/types/apiResponse';
+import type { Shop, Product } from '~/types/apiResponse';
 export interface SignUpParams {
   firstName: string;
   lastName: string;
@@ -15,4 +15,10 @@ export interface SignInParams {
 export interface ShopEditParams {
   name: Shop["name"];
   status: Shop["status"];
+};
+
+export interface ProductCreateParams {
+  category_id: Product["category_id"];
+  title: Product["title"];
+  description?: string;
 };

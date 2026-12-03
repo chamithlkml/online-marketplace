@@ -68,6 +68,14 @@ describe('vendors/shops index page', () => {
     });
   });
 
+  test('each shop name links to its /vendors/shops/{id} page', async () => {
+    const wrapper = await mountPage();
+    await vi.waitFor(() => expect(wrapper.text()).toContain('Coffee Corner'));
+
+    const link = wrapper.findAll('a').find(a => a.text() === 'Coffee Corner');
+    expect(link?.attributes('href')).toBe('/vendors/shops/1');
+  });
+
   test('submitting the form searches by name and resets to page 1', async () => {
     const wrapper = await mountPage();
     await vi.waitFor(() => expect(wrapper.text()).toContain('Book Nook'));
